@@ -40,6 +40,23 @@ Después:
 └── SECURITY.md               cómo reportar un problema de seguridad
 ```
 
+##Parte no automatizadas
+
+- ☐ Verificar ramas: develop como default y crear main si falta
+- ☐ gh auth refresh -s project (una vez por equipo, si vas a usar GitHub Projects)
+- ☐ Labels: tipo, área, prioridad, severidad, estado
+- ☐ Milestones: Incremento 1, 2, 3, Cierre (con fechas)
+- ☐ Kanban (Projects): columnas Backlog / Por hacer / En progreso / En revisión / En QA / Hecho + workflow "Item closed → En QA"
+- ☐ Rulesets en main y develop: PR obligatorio, checks requeridos, force push bloqueado
+- ☐ PR settings: squash + merge commit, borrar rama al fusionar
+- ☐ Dependabot alerts y security updates
+- ☐ Dependabot: .github/dependabot.yml con tu stack
+- ☐ Secret scanning + push protection (si tu plan lo permite)
+- ☐ CodeQL (cuando exista código y tu plan lo permita)
+- ☐ Workflows de CI reales + agregar esos checks a las rulesets
+- ☐ Descripción y topics del repo nuevo (no se copian del template)
+- ☐ Primer issue y moverlo a "Por hacer"
+  
 ## Documentación
 
 - [Documentación](docs/README.md)
