@@ -1,12 +1,10 @@
 # Workflow placeholder - ADAPTA AL STACK DEL PROYECTO
 
-# Este archivo es un EJEMPLO. Crea los workflows reales según tu stack
+# Este archivo es un EJEMPLO. Crea el workflow real cuando exista el proyecto Android
 # usando docs/plantilla/ADAPTAR-AL-STACK.md como guía.
 #
-# Cuando el proyecto tenga código:
-# 1. Renombra este archivo o crea uno nuevo por área (backend.yml, frontend.yml)
-# 2. Ajusta paths:, working-directory y comandos de verificación
-# 3. Agrega un job 'ci' que siempre corra para evitar checks en "Expected"
+# 1. Ajusta los comandos de verificación (./gradlew assembleDebug testDebugUnitTest lint)
+# 2. Mantén el job 'ci' que siempre corre para evitar checks en "Expected"
 
 name: CI
 
@@ -18,50 +16,8 @@ on:
 
 jobs:
   # Job placeholder que siempre pasa - evita checks en "Expected"
-  # cuando los workflows específicos usan paths:
   ci:
     name: CI (placeholder)
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Configura workflows reales en .github/workflows/ según tu stack. Ver ADAPTAR-AL-STACK.md"
-
-  # Ejemplo para Backend Java (descomenta y adapta cuando exista backend/)
-  # backend:
-  #   name: Backend / test
-  #   runs-on: ubuntu-latest
-  #   defaults:
-  #     run:
-  #       working-directory: backend
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: actions/setup-java@v4
-  #       with:
-  #         distribution: temurin
-  #         java-version: "21"
-  #         cache: maven
-  #     - run: ./mvnw -B verify
-  #     - name: Cobertura
-  #       if: always()
-  #       uses: actions/upload-artifact@v4
-  #       with:
-  #         name: jacoco-backend
-  #         path: backend/target/site/jacoco
-
-  # Ejemplo para Frontend (descomenta y adapta cuando exista frontend/)
-  # frontend:
-  #   name: Frontend / test
-  #   runs-on: ubuntu-latest
-  #   defaults:
-  #     run:
-  #       working-directory: frontend
-  #   steps:
-  #     - uses: actions/checkout@v4
-  #     - uses: actions/setup-node@v4
-  #       with:
-  #         node-version: "22"
-  #         cache: npm
-  #         cache-dependency-path: frontend/package-lock.json
-  #     - run: npm ci
-  #     - run: npm run lint
-  #     - run: npm run test:run
-  #     - run: npm run build
+      - run: echo "Configura el workflow de Android cuando exista el proyecto. Ver docs/android/ejecucion.md"

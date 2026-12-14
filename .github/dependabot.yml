@@ -1,13 +1,9 @@
-# Dependabot placeholder - ACTIVA CUANDO EXISTAN GESTORES DE DEPENDENCIAS
+# Dependabot placeholder - ACTIVA CUANDO EXISTA EL PROYECTO ANDROID
 
 # version: 2
 # updates:
-#   - package-ecosystem: "maven"
-#     directory: "/backend"
-#     schedule:
-#       interval: "weekly"
-#   - package-ecosystem: "npm"
-#     directory: "/frontend"
+#   - package-ecosystem: "gradle"
+#     directory: "/"
 #     schedule:
 #       interval: "weekly"
 #   - package-ecosystem: "github-actions"
