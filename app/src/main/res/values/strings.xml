@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">PrestApp</string>
+    <string name="inicio_titulo">Inicio</string>
+    <string name="inicio_descripcion">Registra y da seguimiento a tus préstamos de confianza.</string>
+</resources>
