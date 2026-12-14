@@ -1,163 +1,72 @@
 # Guía: Adaptar la plantilla al stack del proyecto
 
-Esta guía explica cómo agregar la configuración específica del stack una vez definido en `docs/contexto/arquitectura.md`.
+Esta guía explica cómo agregar la configuración específica del stack una vez definido en `docs/contexto/arquitectura.md`. Está adaptada a Android + Firebase; ajusta nombres y comandos si el proyecto cambia de stack.
 
 ## 1. Documentos de área
 
-Crea los documentos correspondientes a tu stack en `docs/`:
+Crea los documentos correspondientes al stack en `docs/`:
 
-| Stack | Documentos a crear |
+| Área | Documentos a crear |
 |---|---|
-| Backend (Java/Spring) | `docs/backend/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
-| Frontend (React/Vite) | `docs/frontend/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
-| Base de datos | `docs/db/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
-| Infraestructura | `docs/infra/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
-| Móvil | `docs/mobile/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
-
-Usa como referencia los de `huertos-medicinales` y adapta nombres, comandos y convenciones.
+| Android (Kotlin + Compose) | `docs/android/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
+| Base de datos (Firestore) | `docs/db/estructura.md`, `reglas-seguridad.md`, `ejecucion.md`, `errores-comunes.md` |
+| Infraestructura (Firebase, CI) | `docs/infra/estructura.md`, `ejecucion.md`, `errores-comunes.md` |
 
 ## 2. Estructura de carpetas de código
 
-Crea la estructura según la arquitectura definida. Ejemplos:
+Crea la estructura según la arquitectura definida en `docs/android/estructura.md`:
 
-### Monolito Spring Boot + React (como huertos-medicinales)
-
-```
-backend/
+```text
+app/
 ├── src/main/java/com/<proyecto>/
-│   ├── controller/
-│   ├── service/ + impl/
-│   ├── repository/
-│   ├── model/
-│   ├── dto/
-│   ├── mapper/
-│   ├── config/
-│   └── exception/
-├── src/main/resources/
-│   ├── application.yml
-│   ├── application-dev.yml
-│   ├── application-prod.yml
-│   └── db/migration/
-├── src/test/
-├── pom.xml
-└── Dockerfile
-
-frontend/
-├── src/
-│   ├── api/
-│   ├── features/
-│   ├── components/
-│   ├── pages/
-│   └── test/
-├── package.json
-├── vite.config.ts
-├── Dockerfile
-└── nginx.conf
-
-docker-compose.yml
+│   ├── MainActivity.kt
+│   ├── core/            # navegación, tema, utilidades y Resultado
+│   ├── domain/          # modelo, repositorio (contratos) y casos de uso
+│   ├── data/            # Firebase, repositorios y mappers
+│   ├── presentation/    # pantallas Compose + ViewModel por feature
+│   └── di/
+├── src/test/            # pruebas unitarias
+├── src/androidTest/     # pruebas de UI
+└── build.gradle.kts
 ```
 
-### Solo API (Spring Boot / Node / Go / Python)
-
-```
-src/
-├── main/          # o cmd/, internal/, app/
-├── test/
-├── go.mod / pom.xml / package.json / requirements.txt
-└── Dockerfile
-```
-
-### Solo Frontend (React / Vue / Svelte)
-
-```
-src/
-├── api/
-├── features/
-├── components/
-├── pages/
-└── test/
-package.json
-vite.config.ts
-Dockerfile
-nginx.conf
-```
+No se versionan `google-services.json` ni `local.properties`.
 
 ## 3. GitHub Actions (CI)
 
-Crea `.github/workflows/ci.yml` (o uno por área si es monorepo) basado en el stack.
-
-### Backend Java (Maven)
+Crea `.github/workflows/ci.yml` basado en el stack:
 
 ```yaml
-name: Backend
+name: Android CI
 on:
   pull_request:
     branches: [main, develop]
-    paths: ["backend/**", ".github/workflows/backend.yml"]
   push:
     branches: [main, develop]
-    paths: ["backend/**", ".github/workflows/backend.yml"]
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
-          cache: maven
-      - run: ./mvnw -B verify
-```
-
-### Frontend (Node + npm)
-
-```yaml
-name: Frontend
-on:
-  pull_request:
-    branches: [main, develop]
-    paths: ["frontend/**", ".github/workflows/frontend.yml"]
-  push:
-    branches: [main, develop]
-    paths: ["frontend/**", ".github/workflows/frontend.yml"]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test:run
-      - run: npm run build
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew assembleDebug testDebugUnitTest lint
 ```
 
 > **Importante:** Si usas `paths:` en workflows requeridos, agrega un job `ci` que siempre corra (aunque sea `echo "ok"`) para evitar que los checks se queden en "Expected" y bloqueen el merge cuando el PR no toca esa carpeta.
 
 ## 4. Dependabot
 
-Crea `.github/dependabot.yml` cuando existan gestores de dependencias:
+Crea `.github/dependabot.yml` cuando exista el proyecto Gradle:
 
 ```yaml
 version: 2
 updates:
-  - package-ecosystem: "maven"
-    directory: "/backend"
-    schedule:
-      interval: "weekly"
-  - package-ecosystem: "npm"
-    directory: "/frontend"
+  - package-ecosystem: "gradle"
+    directory: "/"
     schedule:
       interval: "weekly"
   - package-ecosystem: "github-actions"
@@ -166,27 +75,30 @@ updates:
       interval: "weekly"
 ```
 
-## 5. Docker Compose
+## 5. Firebase
 
-Si el proyecto usa múltiples servicios, crea `docker-compose.yml` con:
+Configura el proyecto de Firebase que sirve de backend:
 
-- Base de datos
-- API
-- Front (si aplica)
-- Volúmenes persistentes
-- Healthchecks
-- Variables desde `.env`
+- Authentication con correo y contraseña.
+- Cloud Firestore con persistencia offline.
+- Cloud Messaging para notificaciones.
+- `google-services.json` en `app/` (no se versiona).
+- Reglas de seguridad documentadas en `docs/db/reglas-seguridad.md`.
+- Emuladores de Firebase para pruebas locales (`firebase emulators:start`), si aplica.
+
+Los pasos detallados están en `docs/infra/ejecucion.md`.
 
 ## 6. Verificación local
 
-Actualiza `docs/contexto/arquitectura.md` con los comandos exactos:
+Actualiza `docs/android/ejecucion.md` con los comandos exactos:
 
 ```markdown
 ## Comandos de verificación
 
-- Levantar: `docker compose up -d --build` / `./mvnw spring-boot:run` / `npm run dev`
-- Verificar (antes de terminar): `./mvnw verify` / `npm run lint && npm run test:run && npm run build`
-- Pruebas: `./mvnw test` / `npm run test:run`
+- Compilar: `./gradlew assembleDebug`
+- Verificar (antes de terminar): `./gradlew assembleDebug testDebugUnitTest lint`
+- Pruebas: `./gradlew testDebugUnitTest`
+- Instrumentadas (si aplica): `./gradlew connectedDebugAndroidTest`
 ```
 
 Y actualiza `AGENTS.md` con esos mismos comandos.
@@ -195,8 +107,9 @@ Y actualiza `AGENTS.md` con esos mismos comandos.
 
 Crea una tarea (`TAREA:`) para:
 
-- Configurar el esqueleto del stack
-- Agregar los workflows de CI
+- Configurar el esqueleto del proyecto Android
+- Configurar el proyecto de Firebase (Auth, Firestore, FCM)
+- Agregar el workflow de CI
 - Configurar Dependabot
 - Verificar que el CI pasa en verde
 
