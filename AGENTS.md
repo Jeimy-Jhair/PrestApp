@@ -25,6 +25,7 @@ Cuando se cree el proyecto Gradle, se documentan aquí y en `docs/android/ejecuc
 - `docs/` → documentación del proyecto.
 - `docs/fuentes/` → documentación original (idea, ERS y casos de uso); no se edita.
 - `docs/contexto/` → proyecto, arquitectura y matriz de trazabilidad.
+- `docs/scrum/` → plan de transición a Scrum y artefactos de sprint.
 - `docs/android/`, `docs/db/`, `docs/infra/` → documentación por área.
 - `.github/` → plantillas de issues y Pull Requests.
 - Código de la app → `[POR DEFINIR]` (aún no existe).

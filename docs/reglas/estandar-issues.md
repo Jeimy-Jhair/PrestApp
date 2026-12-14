@@ -10,12 +10,12 @@ Cada tipo tiene su plantilla en *New issue*.
 
 | Tipo | Plantilla | Formato del título | Ejemplo |
 |---|---|---|---|
-| Caso de uso | Caso de uso | `<MÓDULO>-CUNN: <nombre del caso de uso>` | `CM-CU01: Registro de comunidad` |
+| Caso de uso | Caso de uso | `CU-NN: <nombre del caso de uso>` | `CU-09: Crear préstamo` |
 | Defecto | Defecto | `BUG: <qué falla, dónde>` | `BUG: El ranking muestra comunidades duplicadas` |
 | Tarea técnica | Tarea técnica | `TAREA: <qué se hace>` | `TAREA: Configurar SonarCloud en el CI` |
 | Requisito de calidad | Requisito de calidad | `RNF-NN: <nombre>` | `RNF-01: Contraste WCAG AA` |
 
-- **Casos de uso:** corresponden 1:1 con los casos de uso del documento de análisis. El código `<MÓDULO>-CUNN` es el mismo del diagrama y no se reutiliza.
+- **Casos de uso:** corresponden 1:1 con los casos de uso del documento de análisis. El código `CU-NN` es el mismo de `docs/contexto/matriz-trazabilidad.md` y no se reutiliza.
 - **Defectos:** los reporta normalmente QA al probar un incremento, enlazados al caso de prueba.
 - **Tareas técnicas:** trabajo que no es un caso de uso: configuración, infraestructura, documentación, diagramas.
 - **Requisitos de calidad:** RNF transversales trazables a ISO 25010 / 25019.
@@ -27,7 +27,7 @@ Cada issue lleva **una etiqueta de tipo**, **al menos una de área** y **una de 
 | Grupo | Etiquetas |
 |---|---|
 | Tipo | `caso-de-uso`, `bug`, `tarea`, `calidad` |
-| Área | `back`, `front`, `db`, `infra`, `docs`, `qa` |
+| Área | `app`, `domain`, `data`, `ui`, `db`, `infra`, `docs`, `qa` |
 | Prioridad | `imprescindible`, `importante`, `deseable` |
 | Severidad (solo defectos) | `sev:crítica`, `sev:alta`, `sev:media`, `sev:baja` |
 | Estado especial | `bloqueado`, `necesita-info` |
@@ -47,14 +47,19 @@ Los defectos `sev:crítica` y `sev:alta` se corrigen antes de cerrar el incremen
 
 ## 3. Hitos (milestones)
 
-Cada issue se asigna al hito del incremento en que se trabajará:
+Cada issue se asigna al sprint en que se trabajará:
 
-- `Incremento 1`
-- `Incremento 2`
-- `Incremento 3`
-- `Cierre`
+| Hito | Fecha límite |
+|---|---|
+| `Sprint 1` | 15/01/2027 |
+| `Sprint 2` | 29/01/2027 |
+| `Sprint 3` | 12/02/2027 |
+| `Sprint 4` | 26/02/2027 |
+| `Sprint 5` | 12/03/2027 |
+| `Sprint 6` | 26/03/2027 |
+| `Cierre` | Entrega final |
 
-Las fechas de cada hito son las del cronograma del equipo. Un issue que no se alcanzó a terminar se pasa al hito siguiente; no se cierra sin terminar.
+Las fechas son la propuesta del plan Scrum (`docs/scrum/plan-de-transicion.md`) y se ajustan si cambia la disponibilidad. Un issue que no se alcanzó a terminar se pasa al hito siguiente; no se cierra sin terminar.
 
 ## 4. Tablero de GitHub Projects (Kanban)
 
@@ -71,22 +76,26 @@ Un issue solo pasa a *Por hacer* si cumple la definición de listo, y a *Hecho* 
 
 ## 5. Definición de listo
 
-Un caso de uso está listo para empezar cuando:
+Un issue está listo para empezar cuando:
 
-- Tiene actor, flujo principal y criterios de aceptación verificables.
-- Las entidades que usa están en el diagrama de clases validado (o en `docs/contexto/arquitectura.md`).
-- Tiene etiquetas, hito y responsable asignado.
-- No depende de otro issue abierto o, si depende, está enlazado.
+- Tiene propósito, valor y criterios de aceptación verificables.
+- No tiene dudas críticas sin resolver; las entidades que usa están en el modelo de dominio o en `docs/contexto/arquitectura.md`.
+- Cabe en un sprint o puede dividirse.
+- Tiene dependencias identificadas y enlazadas.
+- Tiene etiquetas (tipo, área, prioridad), hito y responsable.
 
 ## 6. Definición de terminado
 
-Un caso de uso está terminado cuando:
+Un issue está terminado cuando:
 
 - Cumple todos sus criterios de aceptación.
-- Tiene pruebas unitarias y de integración escritas antes del código, y pasan.
-- Sus endpoints están documentados (OpenAPI / Swagger).
-- El Pull Request fue aprobado y fusionado en `develop` con el CI en verde.
-- QA ejecutó sus casos de prueba sin defectos `sev:crítica` ni `sev:alta` abiertos.
+- Tiene pruebas unitarias y/o de integración escritas antes del código, y pasan.
+- El Pull Request fue fusionado en `develop` con el CI en verde.
+- QA ejecutó los casos de prueba: sin defectos `sev:crítica` ni `sev:alta` abiertos.
+- Los textos visibles están en `res/values/strings.xml` (es) y `res/values-en/strings.xml` (en).
+- La documentación afectada está actualizada, incluido `docs/contexto/` si cambia el alcance.
+- La funcionalidad es demostrable en un dispositivo o emulador.
+- El Product Owner aceptó el resultado.
 
 ## 7. Cómo escribir un buen issue
 
@@ -100,7 +109,7 @@ Un caso de uso está terminado cuando:
 
 | Elemento | Cómo referencia al issue |
 |---|---|
-| Rama | `feature/CM-CU01-registro-comunidad` o `fix/45-ranking-duplicado` |
+| Rama | `feature/CU09-crear-prestamo` o `fix/45-ranking-duplicado` |
 | Commit | Pie `Refs #12` o `Cierra #12` |
 | Pull Request | `Cierra #12` en la descripción |
 

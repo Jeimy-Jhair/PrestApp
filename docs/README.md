@@ -22,6 +22,7 @@
 - [Estándar de commits](reglas/estandar-commits.md): formato de los mensajes y de los títulos de PR.
 - [Estándar de GitHub Issues](reglas/estandar-issues.md): tipos, etiquetas, hitos, tablero y definición de terminado.
 - [Uso de IA para escribir código](reglas/uso-de-ia.md): cómo debe quedar el código generado con IA.
+- [Plan de transición a Scrum](scrum/plan-de-transicion.md): sprints, eventos y artefactos.
 
 ## Contexto del proyecto
 
@@ -84,6 +85,8 @@ docs/
 │   ├── estandar-commits.md
 │   ├── estandar-issues.md
 │   └── uso-de-ia.md
+├── scrum/
+│   └── plan-de-transicion.md
 └── plantilla/
     ├── CHECKLIST-NUEVO.md
     ├── CHECKLIST-ADOPCION.md
