@@ -25,16 +25,16 @@ Esta carpeta es la **entrada** para documentación que ya existe en el proyecto.
 - Lo deducido del código se marca `[INFERIDO]`.
 - Se propone mover documentos a `docs/requisitos/` o `docs/casos-de-uso/` **con confirmación**.
 
-## Organización sugerida
+## Documentos de este proyecto
 
 ```
 fuentes/
 ├── README.md          (este archivo)
-├── idea.md
-├── ers.md
-├── cu-01.md
-├── cu-02.md
-└── flujo-trabajo.md
+├── idea.md            idea inicial, pantallas y propuestas de arquitectura
+├── ers.md             Especificación de Requisitos de Software v1.0
+└── casos-de-uso.md    CU-01 a CU-19 detallados
 ```
 
 Los nombres no son obligatorios; lo importante es que la IA pueda leerlos.
+
+Resumen generado a partir de estas fuentes: `docs/contexto/proyecto.md`, `docs/contexto/arquitectura.md` y `docs/contexto/matriz-trazabilidad.md`.
