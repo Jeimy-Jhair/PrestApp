@@ -1,6 +1,6 @@
-# Arquitectura: <Nombre del proyecto>
+# Arquitectura: PrestApp
 
-<Una línea: estilo, stack principal y decisión clave.>
+App Android nativa en Kotlin + Jetpack Compose con MVVM, apoyada en Firebase (Authentication, Cloud Firestore y Cloud Messaging) como backend.
 
 ---
 
@@ -8,95 +8,120 @@
 
 | Capa | Tecnología | Versión | Notas |
 |---|---|---|---|
-| Backend | `[POR DEFINIR]` | | |
-| Frontend | `[POR DEFINIR]` | | |
-| Base de datos | `[POR DEFINIR]` | | |
-| Pruebas | `[POR DEFINIR]` | | |
-| Infraestructura | `[POR DEFINIR]` | | |
-| Observabilidad | `[POR DEFINIR]` | | |
+| App / Frontend | Android nativo: Kotlin + Jetpack Compose (Material 3) | `[POR DEFINIR]` | Patrón MVVM exigido por la ERS. (docs/fuentes/ers.md#2.4) |
+| Backend | Firebase: Authentication, Cloud Firestore, Cloud Messaging | Servicios gestionados | No hay servidor propio. (docs/fuentes/ers.md#2.1) |
+| Base de datos | Cloud Firestore (NoSQL, offline persistence) | Servicios gestionados | Fuente de verdad. (RN-030) |
+| Pruebas | `[POR DEFINIR]` | | Propuesta en la sección 8. |
+| Infraestructura | Firebase + distribución Android (Play Console / APK) | `[POR DEFINIR]` | Ver `docs/infra/estructura.md`. |
+| Observabilidad | `[POR CONFIRMAR]` | | La ERS no define herramientas de observabilidad. |
+
+- **Mínimo soportado:** Android 7.0 (API 24). (RNF-015)
+- **Paquete / applicationId acordado:** `com.prestapp.app`.
+- **Idiomas:** español inicial, inglés segundo. (RNF-016, RNF-017)
 
 ## 2. Estilo y capas
 
-- **Estilo:** `[Monolito en capas / Modular / Hexagonal / Microservicios / Serverless]`
+- **Estilo:** MVVM por capas (presentación → dominio → datos), monolito de una sola app Android.
 - **Capas principales:**
-  1. `[Capa 1]` → `[Responsabilidad]`
-  2. `[Capa 2]` → `[Responsabilidad]`
-  3. `[Capa 3]` → `[Responsabilidad]`
+  1. **Presentación (UI)** → pantallas Compose, estado de UI y `ViewModel`. No conoce Firebase.
+  2. **Dominio** → modelos, reglas de negocio, interfaces de repositorio y casos de uso. Kotlin puro, sin Android ni Firebase.
+  3. **Datos** → implementación de repositorios, datasources de Firebase (Auth, Firestore, FCM) y mapeos.
+  4. **Core / DI** → tema, navegación, utilidades, manejo de errores y contenedor de dependencias.
 
-> Ejemplo monolito en capas: `Controller → Service → Repository → DB`.
+> Regla de dependencia: `UI → ViewModel → Dominio ← Datos`. El dominio no depende de nadie.
 
 ## 3. Módulos y límites
 
-| Módulo | Responsabilidad | Qué NO hace |
+| Módulo (paquete) | Responsabilidad | Qué NO hace |
 |---|---|---|
-| `[Módulo 1]` | `[Qué gestiona]` | `[Qué delega]` |
+| `core` | Tema Material 3, navegación, resultados/errores comunes, utilidades, configuración regional. | No contiene lógica de negocio ni acceso a Firebase. |
+| `domain` | Modelos (`Usuario`, `Contacto`, `SolicitudContacto`, `Prestamo`, `EstadoPrestamo`, `Moneda`, `Notificacion`), reglas de transición, interfaces de repositorio y casos de uso por CU. | No importa Android, Firebase ni Compose. |
+| `data` | Implementaciones de repositorios, datasources de Firebase, mapeos y manejo de errores de red. | No conoce ViewModels ni pantallas. |
+| `presentation` | Pantallas Compose y ViewModels por funcionalidad: autenticación, inicio, contactos, préstamos, pagos, historial, perfil y notificaciones. | No accede directamente a Firestore. |
+| `di` | Contenedor de dependencias (manual o Hilt; `[POR DEFINIR]`). | No contiene lógica. |
 
 ## 4. Reglas de dependencia
 
-- `[Regla 1]` (ej: Controller no accede a Repository).
-- `[Regla 2]` (ej: Una feature no importa de otra).
-- `[Regla 3]` (ej: Entidades no se exponen en la API).
+- La UI no accede a Firestore ni a Firebase directamente: siempre pasa por un ViewModel y un caso de uso.
+- Los ViewModels no conocen clases de Firebase; trabajan con modelos de dominio.
+- El dominio es Kotlin puro y no importa `android.*` ni `com.google.firebase.*`.
+- Los repositorios exponen interfaces en dominio; la implementación vive en datos.
+- Una funcionalidad no importa internals de otra; se comparte lo que esté en `core` o `domain`.
+- Los modelos de Firestore no se exponen a la UI: se mapean a modelos de dominio.
+- No se agrega Room: Firestore ya provee persistencia offline (ver ADR-0004).
 
 ## 5. Convenciones
 
 | Aspecto | Convención |
 |---|---|
-| Nombres del dominio | Español (`registrarComunidad`) |
-| Sufijos técnicos | Inglés (`Controller`, `Service`, `Request`, `Response`) |
-| DTOs | `record` (o equivalente) |
-| Validación | Bean Validation / Zod / equivalente |
-| Errores | `ProblemDetail` (RFC 9457) / `ApiError` unificado |
-| Configuración | Archivos por entorno + variables de entorno (`.env`) |
-| Secretos | Solo en `.env`, nunca en código ni repo |
-| Inyección | Constructor (`@RequiredArgsConstructor` / DI nativa) |
-| Logging | Logger estructurado, no `System.out` / `console.log` |
-| Fechas | `Clock` inyectable para pruebas |
+| Nombres del dominio | Español (`registrarPrestamo`, `EstadoPrestamo`) |
+| Sufijos técnicos | Inglés (`ViewModel`, `Repository`, `DataSource`, `Screen`) |
+| Modelos | `data class` inmutables |
+| Estado de UI | `StateFlow` con un `UiState` sellado por pantalla |
+| Errores | Resultado sellado (`Resultado`) mapeado a mensajes de usuario |
+| Validación | Funciones del dominio reutilizables (monto, transiciones, roles) |
+| Inyección | `[POR DEFINIR]` (manual vs Hilt) |
+| Logging | Logging de Android estructurado; nunca `System.out` ni `print` |
+| Fechas | Timestamps UTC generados por el sistema (servidor), nunca por el usuario |
+| Dinero | Entero en centavos de USD para evitar errores de punto flotante (ver ADR-0006) |
+| Recursos visibles | Todos los textos en `strings.xml` (es/en), nunca cadenas fijas en la lógica |
+| Configuración | `google-services.json` y `local.properties` locales, ignorados por Git |
 
 ## 6. Datos
 
 | Aspecto | Decisión |
 |---|---|
-| Modelo | `[Diagrama o referencia a ERS]` |
-| Migraciones | Flyway / Liquibase / scripts versionados |
-| Esquema | `ddl-auto: validate` (Hibernate no crea) |
-| Entornos | `dev`, `test`, `prod` con configs separadas |
-| Datos de catálogo | Migraciones de `INSERT` separadas de estructura |
+| Modelo | Documentado en `docs/db/estructura.md` |
+| Migraciones | No aplica: Firestore es schemaless. Los cambios de esquema se versionan en la documentación y en las reglas. |
+| Esquema | Validado por reglas de seguridad y por el dominio de la app, no por un motor relacional |
+| Entornos | `dev` y `prod` con proyectos Firebase separados (`[POR CONFIRMAR]`) |
+| Datos de catálogo | No aplica por ahora |
+| Offline | Persistencia de Firestore habilitada; solo consulta sin conexión (RN-033) |
 
 ## 7. API
 
+No existe una API REST propia: la app consume los SDK de Firebase.
+
 | Aspecto | Decisión |
 |---|---|
-| Estilo | REST / GraphQL / gRPC |
-| Contrato | OpenAPI 3 / Schema |
-| Versionado | URL (`/api/v1/`) / Header |
-| Errores | `ProblemDetail` con `detail`, `errores` por campo |
-| Seguridad | JWT / OAuth2 / Session + `@PreAuthorize` |
-| Roles | `[Lista de roles]` |
+| Estilo | SDK de Firebase (Auth, Firestore, FCM) |
+| Contrato | Colecciones y campos documentados en `docs/db/estructura.md` |
+| Versionado | `[POR DEFINIR]` para las reglas de seguridad y el esquema de datos |
+| Errores | Se mapean los códigos de Firebase a mensajes claros en español/inglés |
+| Seguridad | Reglas de Firestore + Firebase Authentication; ver `docs/db/reglas-seguridad.md` |
+| Roles | Prestamista y deudor, determinados por los campos del préstamo |
 
 ## 8. Pruebas
 
 | Nivel | Herramientas | Qué prueba |
 |---|---|---|
-| Unitaria | JUnit 5 + Mockito / Vitest | Reglas de negocio, sin Spring / sin BD |
-| Controller / API | `@WebMvcTest` / Supertest | Rutas, validaciones, códigos HTTP, seguridad |
-| Integración | `@SpringBootTest` + Testcontainers / Playwright | Flujo completo contra BD real |
-| E2E | Playwright / Cypress | Flujos críticos de usuario |
-| Cobertura mínima | JaCoCo ≥ 80% / Vitest ≥ 75% | Configurada en CI |
+| Unitaria | JUnit + fakes propios | Reglas de monto, transiciones de estado, permisos por rol, inmutabilidad |
+| Repositorios | Firestore Emulator (`[POR CONFIRMAR]` herramientas) | Consultas, reglas de acceso y persistencia |
+| UI / Componente | Compose Testing | Estados de pantalla y acciones habilitadas por estado |
+| Integración / E2E | `[POR DEFINIR]` | Flujos críticos: registro, crear préstamo, aceptar, reportar pago y confirmar |
+| Cobertura mínima | `[POR DEFINIR]` | |
 
 ## 9. Despliegue
 
 | Aspecto | Decisión |
 |---|---|
-| Contenedores | Docker / Docker Compose / Kubernetes |
-| CI/CD | GitHub Actions / GitLab CI |
-| Entornos | `dev` → `staging` → `prod` |
-| Puertos | Definidos en `.env` |
-| Observabilidad | Actuator + Prometheus / Logs / Traces |
-| Healthchecks | `/actuator/health` + probes |
+| Contenedores | No aplica |
+| CI/CD | GitHub Actions (`[POR CONFIRMAR]`) |
+| Entornos | Firebase `dev` → producción; APK/AAB de prueba → Play Console |
+| Puertos | No aplica |
+| Observabilidad | `[POR CONFIRMAR]` |
+| Healthchecks | No aplica |
 
 ## 10. Decisiones (ADRs)
 
 - [ADR-0001: Registro de decisiones](decisiones/ADR-0001-registro-de-decisiones.md)
+- [ADR-0002: Firebase como backend](decisiones/ADR-0002-firebase-como-backend.md)
+- [ADR-0003: MVVM por capas](decisiones/ADR-0003-mvvm-por-capas.md)
+- [ADR-0004: Offline con persistencia de Firestore](decisiones/ADR-0004-offline-con-firestore.md)
+- [ADR-0005: Ciclo de vida del préstamo](decisiones/ADR-0005-ciclo-de-vida-prestamo.md)
+- [ADR-0006: Montos en centavos de USD](decisiones/ADR-0006-montos-en-centavos.md)
+- [ADR-0007: Seguridad y privacidad en Firestore](decisiones/ADR-0007-seguridad-privacidad-firestore.md)
+- [ADR-0008: Internacionalización es/en](decisiones/ADR-0008-internacionalizacion.md)
 
 ## 11. Cómo describir algo nuevo (Instrucciones para la IA)
 
@@ -121,9 +146,8 @@
 - Reutiliza lo que existe antes de crear.
 - Cita la decisión o convención que aplica.
 
-## 12. Documentos por área (se crean cuando exista el stack)
+## 12. Documentos por área
 
-- `docs/backend/estructura.md`, `ejecucion.md`, `errores-comunes.md`
-- `docs/frontend/estructura.md`, `ejecucion.md`, `errores-comunes.md`
-- `docs/db/estructura.md`, `ejecucion.md`, `errores-comunes.md`
+- `docs/android/estructura.md`, `ejecucion.md`, `errores-comunes.md`
+- `docs/db/estructura.md`, `reglas-seguridad.md`, `ejecucion.md`, `errores-comunes.md`
 - `docs/infra/estructura.md`, `ejecucion.md`, `errores-comunes.md`
