@@ -1,7 +1,7 @@
 # Caso de uso: <CÓDIGO> - <Nombre>
 
-Código: `<MÓDULO>-CUNN` (ej: `CM-CU01`)
-Iteración: `Iteración X`
+Código: `CU-NN` (ej: `CU-09`)
+Sprint: `Sprint X`
 Actor principal: `<Rol>`
 Prioridad: `Imprescindible / Importante / Deseable`
 
@@ -13,7 +13,7 @@ Prioridad: `Imprescindible / Importante / Deseable`
 
 ## 2. Precondiciones
 
-1. `<Estado previo requerido 1>`
+1. `<Estado previo requerido 1>` <!-- Ej: sesión iniciada -->
 2. `<Estado previo requerido 2>`
 
 ## 3. Postcondiciones
@@ -24,28 +24,28 @@ Prioridad: `Imprescindible / Importante / Deseable`
 ## 4. Flujo principal (Actor - Sistema)
 
 1. El **<Actor>** accede a `<sección/pantalla>` y pulsa `<botón/acción>`.
-2. El **Sistema** muestra `<formulario/modal/vista>` con los campos:
+2. El **Sistema** muestra `<pantalla/diálogo>` con los campos:
    - `<Campo 1>` (`tipo`, `restricciones`, `obligatorio/opcional`)
    - `<Campo 2>` (`tipo`, `valores permitidos`, `obligatorio/opcional`)
 3. El **<Actor>** completa los datos y pulsa `<botón de envío>`.
 4. El **Sistema** valida `<reglas de formato y negocio>`.
 5. El **Sistema** asigna `<valores por defecto>` y fecha/hora actual.
-6. El **Sistema** guarda y retorna `HTTP 201/200` con `<datos del recurso>`.
-7. El **Sistema** `<cierra modal / limpia formulario>`, notifica éxito y actualiza `<vista>`.
+6. El **Sistema** guarda el documento en Firestore y muestra `<datos en pantalla>`.
+7. El **Sistema** `<cierra diálogo / limpia formulario>`, notifica éxito y actualiza `<vista>`.
 
 ## 5. Flujos alternativos / Excepciones
 
-### 5a. `<Condición>` (HTTP 400 Bad Request)
+### 5a. `<Condición>`
 - **Condición:** `<Campo vacío / formato inválido>`
 - **Comportamiento:** El Sistema rechaza, informa el campo exacto, no borra lo demás.
 
-### 5b. `<Condición>` (HTTP 409 Conflict)
+### 5b. `<Condición>`
 - **Condición:** `<Duplicado / Violación regla de negocio>`
-- **Comportamiento:** El Sistema lanza `ConflictoException`, muestra mensaje: *"<Mensaje exacto>"*.
+- **Comportamiento:** El Sistema devuelve un error de dominio y muestra: *"<Mensaje exacto>"*.
 
-### 5c. `<Condición>` (HTTP 404 Not Found)
+### 5c. `<Condición>`
 - **Condición:** `<Recurso relacionado no existe>`
-- **Comportamiento:** El Sistema lanza `RecursoNoEncontradoException`.
+- **Comportamiento:** El Sistema muestra *"<Mensaje exacto>"* y regresa a `<pantalla anterior>`.
 
 ## 6. Reglas de negocio
 
@@ -55,19 +55,19 @@ Prioridad: `Imprescindible / Importante / Deseable`
 
 ## 7. Datos
 
-### Entrada (Request)
+### Entrada
 | Campo | Tipo | Reglas |
 |---|---|---|
-| `<campo1>` | `<String/Int/Date/Enum>` | `<@NotBlank, @Size, @Past, enum: A|B|C>` |
+| `<campo1>` | `<String/Int/Long/Enum>` | `<obligatorio, máx. N caracteres, enum: A|B|C>` |
 
-### Salida (Response)
+### Salida
 | Campo | Tipo | Descripción |
 |---|---|---|
 | `<campo1>` | `<Tipo>` | `<Qué representa>` |
 
-### Entidades tocadas
-- `<Entidad 1>`: `<crear / leer / actualizar / borrar>`
-- `<Entidad 2>`: `<...>`
+### Colecciones tocadas
+- `<coleccion 1>`: `<crear / leer / actualizar / borrar>`
+- `<coleccion 2>`: `<...>`
 
 ## 8. Criterios de aceptación
 
@@ -77,19 +77,18 @@ Prioridad: `Imprescindible / Importante / Deseable`
 
 ## 9. Pruebas requeridas
 
-- [ ] **Unitaria de servicio:** `<qué prueba>`
-- [ ] **Controller / API:** `<qué prueba>`
+- [ ] **Unitaria de caso de uso:** `<qué prueba>`
+- [ ] **Unitaria de ViewModel:** `<qué prueba>`
+- [ ] **UI Compose (si aplica):** `<qué prueba>`
 - [ ] **Integración (si aplica):** `<qué prueba>`
-- [ ] **Componente Frontend:** `<qué prueba>`
-- [ ] **QA funcional:** Caso de prueba en Qase / hoja de pruebas
+- [ ] **QA funcional:** Caso de prueba documentado en el issue
 
 ## 10. Notas de implementación (técnicas)
 
-- Capa/archivo donde vive la lógica: `<service/impl/XxxServiceImpl.java>`
-- Endpoint: `POST /api/<recurso>`
-- DTOs: `<XxxRequest>`, `<XxxResponse>`
-- Migración: `V<N>__<descripcion>.sql`
-- Seguridad: `@PreAuthorize("hasRole('ROL')")`
+- Capa/archivo donde vive la lógica: `<domain/caso/XxxCaso.kt>`
+- Pantalla: `<presentation/xxx/XxxScreen.kt>` + `<XxxViewModel>`
+- Colección Firestore: `<nombre-coleccion>`
+- Reglas de seguridad: `<quién puede leer / escribir qué>`
 
 ---
 

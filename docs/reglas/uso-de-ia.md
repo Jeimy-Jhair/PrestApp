@@ -32,7 +32,7 @@ Ningún commit, Pull Request, issue, archivo de código ni documento lleva firma
 
 - **No se escriben comentarios dentro del código.** El código se explica con buenos nombres de clases, métodos y variables. Si hace falta un comentario para entender una línea, se reescribe la línea.
 - La IA agrega comentarios como `// Obtiene la comunidad por id` o `// Guardar en la base`. **Se borran todos** antes del commit.
-- **Única excepción: el Javadoc** que exige el estándar de documentación, es decir, las interfaces de `service` y las reglas de negocio que no son obvias por su nombre. Los endpoints se documentan con anotaciones de Swagger/OpenAPI, no con comentarios.
+- **Única excepción: el KDoc** que exige el estándar de documentación, es decir, las funciones públicas de `domain` y las reglas de negocio que no son obvias por su nombre.
 
 ### Calidad
 
@@ -44,7 +44,7 @@ Ningún commit, Pull Request, issue, archivo de código ni documento lleva firma
 
 ## 3. Reglas específicas por stack
 
-Las reglas técnicas concretas (capas, DTOs, inyección, transacciones, migraciones, estructura de carpetas) se definen en `docs/contexto/arquitectura.md` y en los documentos de área (`docs/backend/`, `docs/frontend/`, `docs/db/`).
+Las reglas técnicas concretas (capas, modelos, inyección, estructura de carpetas) se definen en `docs/contexto/arquitectura.md` y en los documentos de área (`docs/android/`, `docs/db/`, `docs/infra/`).
 
 La IA debe leer `docs/contexto/arquitectura.md` antes de proponer código.
 

@@ -40,9 +40,9 @@ Cierra #45
 | `fix` | Corrección de un defecto |
 | `test` | Agrega o corrige pruebas, sin cambiar el código de producción |
 | `refactor` | Cambia la estructura del código sin cambiar su comportamiento |
-| `docs` | Solo documentación (README, Javadoc, Swagger, docs/) |
+| `docs` | Solo documentación (README, KDoc, docs/) |
 | `style` | Formato del código: espacios, sangría, orden de imports. No cambia lógica |
-| `build` | Dependencias, `pom.xml`, `package.json`, Dockerfile |
+| `build` | Dependencias, `build.gradle.kts`, `libs.versions.toml`, `gradle/` |
 | `ci` | Workflows de GitHub Actions |
 | `chore` | Tareas de mantenimiento que no encajan en lo anterior |
 | `release` | Cierre de incremento (solo en el PR de `develop` a `main`) |
@@ -53,14 +53,15 @@ Indica qué parte del monorepo toca el commit.
 
 | Ámbito | Parte |
 |---|---|
-| `back` | `backend/` |
-| `front` | `frontend/` |
-| `db` | Migraciones Flyway / scripts de BD |
-| `docker` | `docker-compose.yml` y Dockerfiles |
+| `app` | `app/` (módulo Android, UI y navegación) |
+| `domain` | `domain/` (modelos, contratos, casos de uso) |
+| `data` | `data/` (Firebase, repositorios, mappers) |
+| `ui` | `core/ui/` (tema y componentes compartidos) |
+| `db` | Reglas de seguridad y estructura de Firestore |
 | `ci` | `.github/` |
 | `docs` | `docs/` y README |
 
-Si un commit toca back y front a la vez, se omite el ámbito: `feat: muestra el ranking de comunidades`.
+Si un commit toca varias partes a la vez, se omite el ámbito: `feat: muestra el listado de préstamos`.
 
 > Los ámbitos se adaptan al stack en `docs/contexto/arquitectura.md`.
 
@@ -73,10 +74,10 @@ Si un commit toca back y front a la vez, se omite el ámbito: `feat: muestra el 
 
 | Bien | Mal |
 |---|---|
-| `feat(front): agrega formulario de registro de miembro` | `cambios` |
-| `fix(back): valida que la fecha de siembra no sea futura` | `arreglé el bug` |
-| `test(back): prueba el cálculo de nivel por puntos` | `feat(back): Agregué las pruebas.` |
-| `refactor(back): extrae el cálculo de fase lunar a un servicio` | `wip` |
+| `feat(app): agrega formulario de inicio de sesión` | `cambios` |
+| `fix(data): valida que el monto no sea negativo` | `arreglé el bug` |
+| `test(domain): prueba el cálculo de la deuda pendiente` | `feat(app): Agregué las pruebas.` |
+| `refactor(ui): extrae el componente de campo de monto` | `wip` |
 
 ## 5. Cuerpo y pie
 

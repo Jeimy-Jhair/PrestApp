@@ -14,17 +14,19 @@ La descripción completa está en `docs/contexto/arquitectura.md`.
 
 ## Comandos
 
-- Levantar: `[POR DEFINIR]` (aún no existe el proyecto Android en el repositorio).
-- Verificar antes de terminar: `[POR DEFINIR]`.
-- Pruebas: `[POR DEFINIR]`.
+- Verificar antes de terminar: `.\gradlew.bat assembleDebug testDebugUnitTest lint`.
+- Pruebas: `.\gradlew.bat testDebugUnitTest`.
+- Instrumentadas (si aplica): `.\gradlew.bat connectedDebugAndroidTest`.
+- Ejecutar la app: abrir en Android Studio o `.\gradlew.bat installDebug` con dispositivo o emulador.
 
-Cuando se cree el proyecto Gradle, se documentan aquí y en `docs/android/ejecucion.md`.
+El detalle está en `docs/android/ejecucion.md`.
 
 ## Mapa
 
 - `docs/` → documentación del proyecto.
 - `docs/fuentes/` → documentación original (idea, ERS y casos de uso); no se edita.
 - `docs/contexto/` → proyecto, arquitectura y matriz de trazabilidad.
+- `docs/scrum/` → plan de transición a Scrum y artefactos de sprint.
 - `docs/android/`, `docs/db/`, `docs/infra/` → documentación por área.
 - `.github/` → plantillas de issues y Pull Requests.
 - Código de la app → `[POR DEFINIR]` (aún no existe).

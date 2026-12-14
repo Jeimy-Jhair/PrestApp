@@ -13,6 +13,17 @@ dist/
 out/
 coverage/
 
+# Android / Gradle
+.gradle/
+.kotlin/
+local.properties
+google-services.json
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
 # archivos temporales
 *.log
 *.tmp

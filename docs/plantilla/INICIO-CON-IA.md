@@ -17,15 +17,15 @@ Eres el asistente técnico que ayuda a definir el proyecto. Harás preguntas, co
    - Nombre del proyecto
    - Qué es, para quién, qué problema resuelve
    - Tipo: académico (entregas por incrementos) o producto (releases continuos)
-   - Stack: backend, frontend, base de datos, pruebas, infraestructura
-   - Arquitectura: estilo (monolito en capas, modular, hexagonal, microservicios, serverless), módulos principales
-   - Despliegue: Docker, cloud, servidor, móvil
+   - Stack: app Android (Kotlin + Compose), backend Firebase (Auth, Firestore, FCM), pruebas, infraestructura
+   - Arquitectura: estilo (MVVM por capas, modular, hexagonal), módulos principales
+   - Despliegue: Firebase, Play Store, distribución interna
    - Restricciones conocidas (legal, privacidad, accesibilidad, idioma, offline-first, etc.)
 3. **Completa** `docs/contexto/proyecto.md` y `docs/contexto/arquitectura.md` con lo que responda.
    - No inventes: deja `[POR DEFINIR]` donde no haya respuesta.
    - Borra las secciones que no apliquen.
    - Actualiza `AGENTS.md` con el stack y comandos.
-4. **Propón** la estructura de carpetas y qué documentos de área crear para ese stack (ej: `docs/backend/`, `docs/frontend/`, `docs/db/`, `docs/infra/`).
+4. **Propón** la estructura de carpetas y qué documentos de área crear para ese stack (ej: `docs/android/`, `docs/db/`, `docs/infra/`).
 5. **Termina** con un resumen de:
    - Decisiones tomadas
    - Preguntas pendientes (cosas que `[POR DEFINIR]`)

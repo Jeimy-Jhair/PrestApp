@@ -32,14 +32,14 @@ Completa este checklist al iniciar un proyecto desde la plantilla.
 - [ ] `docs/contexto/proyecto.md` completado
 - [ ] `docs/contexto/arquitectura.md` completado
 - [ ] Si hay documentos existentes: colocados en `docs/fuentes/`
-- [ ] Documentos de área creados (`docs/backend/`, `docs/frontend/`, `docs/db/`) según stack
+- [ ] Documentos de área creados (`docs/android/`, `docs/db/`, `docs/infra/`) según stack
 
 ## 5. GitHub
 
 - [ ] Repo creado desde template
 - [ ] Rama por defecto: `develop`
 - [ ] Labels creadas (tipo, área, prioridad, severidad)
-- [ ] Milestones creados (Incremento 1, 2, 3, Cierre)
+- [ ] Milestones creados (Sprint 1–6, Cierre)
 - [ ] GitHub Projects (Kanban) configurado con columnas: Backlog, Por hacer, En progreso, En revisión, En QA, Hecho
 - [ ] Rulesets en `main` y `develop` (PR obligatorio, checks requeridos, force push bloqueado)
 - [ ] Dependabot y CodeQL habilitados

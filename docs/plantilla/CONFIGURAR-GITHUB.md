@@ -23,10 +23,12 @@ En *Issues → Labels → New label*, crea estas etiquetas base:
 ### Área
 | Nombre | Color | Descripción |
 |---|---|---|
-| `back` | `#1d76db` | Backend |
-| `front` | `#fbca04` | Frontend |
-| `db` | `#bfd4f2` | Base de datos |
-| `infra` | `#c2e0c6` | Infraestructura / DevOps |
+| `app` | `#1d76db` | App Android y navegación |
+| `domain` | `#5319e7` | Dominio y casos de uso |
+| `data` | `#fbca04` | Datos y Firebase |
+| `ui` | `#e99695` | Pantallas y componentes |
+| `db` | `#bfd4f2` | Firestore: modelo y reglas |
+| `infra` | `#c2e0c6` | Infraestructura / CI |
 | `docs` | `#bfdadc` | Documentación |
 | `qa` | `#f9d0c4` | QA / Pruebas |
 
@@ -59,9 +61,12 @@ En *Issues → Milestones → New milestone*, crea:
 
 | Título | Descripción | Fecha límite |
 |---|---|---|
-| `Incremento 1` | Primer entregable | `[FECHA]` |
-| `Incremento 2` | Segundo entregable | `[FECHA]` |
-| `Incremento 3` | Tercer entregable | `[FECHA]` |
+| `Sprint 1` | Fundación técnica y primer flujo vertical | `[FECHA]` |
+| `Sprint 2` | Identidad y acceso | `[FECHA]` |
+| `Sprint 3` | Contactos y solicitudes | `[FECHA]` |
+| `Sprint 4` | Núcleo de préstamos y dinero | `[FECHA]` |
+| `Sprint 5` | Notificaciones y seguimiento | `[FECHA]` |
+| `Sprint 6` | Integración, calidad y MVP | `[FECHA]` |
 | `Cierre` | Entrega final / Release | `[FECHA]` |
 
 ## 4. GitHub Projects (Tablero Kanban)
@@ -86,10 +91,9 @@ En *Settings → Rules → Rulesets → New branch ruleset*, crea dos:
 - **Target:** `main` (Branch name pattern)
 - **Restrict deletions:** ✓
 - **Require a pull request before merging:** ✓
-  - Required approvals: **2**
-  - Dismiss stale approvals: ✓
+  - Required approvals: **0** (equipo de una persona; el autor puede fusionar su propio PR)
 - **Require status checks to pass:** ✓
-  - Busca y selecciona los checks de tu CI (ej: `Backend / test`, `Frontend / test`, `CI`)
+  - Busca y selecciona los checks de tu CI (ej: `CI`)
 - **Block force pushes:** ✓
 - **Block branch creation:** (opcional) ✓
 
@@ -97,8 +101,7 @@ En *Settings → Rules → Rulesets → New branch ruleset*, crea dos:
 - **Target:** `develop` (Branch name pattern)
 - **Restrict deletions:** ✓
 - **Require a pull request before merging:** ✓
-  - Required approvals: **1**
-  - Dismiss stale approvals: ✓
+  - Required approvals: **0** (equipo de una persona)
 - **Require status checks to pass:** ✓
   - Mismos checks que `main`
 - **Block force pushes:** ✓
@@ -144,7 +147,7 @@ Crea `.github/dependabot.yml` (ver `ADAPTAR-AL-STACK.md`).
 En *Settings → General*:
 - **Description:** `<Una línea: qué es el proyecto>`
 - **Website:** (opcional)
-- **Topics:** `spring-boot`, `react`, `mariadb`, `monorepo`, `calidad-de-software`, etc. (según stack)
+- **Topics:** `android`, `kotlin`, `jetpack-compose`, `firebase`, `calidad-de-software`, etc. (según stack)
 
 ## 10. Verificación final
 
