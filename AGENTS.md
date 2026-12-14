@@ -14,11 +14,12 @@ La descripción completa está en `docs/contexto/arquitectura.md`.
 
 ## Comandos
 
-- Levantar: `[POR DEFINIR]` (aún no existe el proyecto Android en el repositorio).
-- Verificar antes de terminar: `[POR DEFINIR]`.
-- Pruebas: `[POR DEFINIR]`.
+- Verificar antes de terminar: `.\gradlew.bat assembleDebug testDebugUnitTest lint`.
+- Pruebas: `.\gradlew.bat testDebugUnitTest`.
+- Instrumentadas (si aplica): `.\gradlew.bat connectedDebugAndroidTest`.
+- Ejecutar la app: abrir en Android Studio o `.\gradlew.bat installDebug` con dispositivo o emulador.
 
-Cuando se cree el proyecto Gradle, se documentan aquí y en `docs/android/ejecucion.md`.
+El detalle está en `docs/android/ejecucion.md`.
 
 ## Mapa
 
