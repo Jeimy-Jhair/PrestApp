@@ -1,27 +1,33 @@
-# <Nombre del proyecto>
+# PrestApp
 
-<Una línea: qué es, para quién y con qué objetivo.>
+Aplicación Android para registrar y dar seguimiento a préstamos de dinero entre personas de confianza, sin depender de registros escritos o mentales.
 
 ## Stack
 
-- Back: [POR DEFINIR]
-- Front: [POR DEFINIR]
-- Base de datos: [POR DEFINIR]
-- Pruebas: [POR DEFINIR]
+- App: Android nativo con Kotlin + Jetpack Compose (Material 3), patrón MVVM.
+- Back: Firebase Authentication, Cloud Firestore y Firebase Cloud Messaging.
+- Base de datos: Cloud Firestore (fuente de verdad, con persistencia offline).
+- Pruebas: `[POR DEFINIR]` — ver `docs/android/estructura.md`.
+- Mínimo soportado: Android 7.0 (API 24). Paquete: `com.prestapp.app`.
 
 La descripción completa está en `docs/contexto/arquitectura.md`.
 
 ## Comandos
 
-- Levantar: `[POR DEFINIR]`
-- Verificar antes de terminar: `[POR DEFINIR]`
-- Pruebas: `[POR DEFINIR]`
+- Levantar: `[POR DEFINIR]` (aún no existe el proyecto Android en el repositorio).
+- Verificar antes de terminar: `[POR DEFINIR]`.
+- Pruebas: `[POR DEFINIR]`.
+
+Cuando se cree el proyecto Gradle, se documentan aquí y en `docs/android/ejecucion.md`.
 
 ## Mapa
 
 - `docs/` → documentación del proyecto.
+- `docs/fuentes/` → documentación original (idea, ERS y casos de uso); no se edita.
+- `docs/contexto/` → proyecto, arquitectura y matriz de trazabilidad.
+- `docs/android/`, `docs/db/`, `docs/infra/` → documentación por área.
 - `.github/` → plantillas de issues y Pull Requests.
-- `[carpeta]/` → [responsabilidad] (se agrega cuando exista código).
+- Código de la app → `[POR DEFINIR]` (aún no existe).
 
 ## Reglas no negociables
 
@@ -38,6 +44,7 @@ La descripción completa está en `docs/contexto/arquitectura.md`.
 
 - Proyecto y dominio: `docs/contexto/proyecto.md`
 - Arquitectura: `docs/contexto/arquitectura.md`
+- Trazabilidad RF ↔ CU ↔ RN: `docs/contexto/matriz-trazabilidad.md`
 - Reglas de trabajo: `docs/reglas/`
-- Estructura por área: `docs/<área>/`
+- Estructura por área: `docs/android/`, `docs/db/`, `docs/infra/`
 - Documentación existente: `docs/fuentes/`

@@ -2,17 +2,19 @@
 
 ## Para empezar
 
-- [Primeros pasos](primeros-pasos.md): instalación, `.env`, levantar el proyecto.
+- [Primeros pasos](primeros-pasos.md): instalación, configuración y puesta en marcha.
+- [Proyecto](contexto/proyecto.md): qué es PrestApp, dominio y reglas de negocio.
+- [Arquitectura](contexto/arquitectura.md): stack, capas, módulos y convenciones.
 
 ## Por área
 
 | Área | Estructura | Ejecución | Errores comunes |
 |---|---|---|---|
-| Back | `docs/backend/estructura.md` | `docs/backend/ejecucion.md` | `docs/backend/errores-comunes.md` |
-| Front | `docs/frontend/estructura.md` | `docs/frontend/ejecucion.md` | `docs/frontend/errores-comunes.md` |
-| Base de datos | `docs/db/estructura.md` | `docs/db/ejecucion.md` | `docs/db/errores-comunes.md` |
+| Android | [estructura](android/estructura.md) | [ejecución](android/ejecucion.md) | [errores comunes](android/errores-comunes.md) |
+| Base de datos | [estructura](db/estructura.md) | [ejecución](db/ejecucion.md) | [errores comunes](db/errores-comunes.md) |
+| Infraestructura | [estructura](infra/estructura.md) | [ejecución](infra/ejecucion.md) | [errores comunes](infra/errores-comunes.md) |
 
-> Los documentos por área se crean cuando el proyecto tiene ese stack. Ver `docs/contexto/arquitectura.md`.
+> El proyecto Android aún no existe en el repositorio; estos documentos describen lo acordado y se completan al implementar.
 
 ## Reglas de trabajo
 
@@ -25,10 +27,15 @@
 
 - [Proyecto](contexto/proyecto.md): qué es, para quién, dominio y reglas de negocio.
 - [Arquitectura](contexto/arquitectura.md): stack, capas, módulos y convenciones técnicas.
+- [Matriz de trazabilidad](contexto/matriz-trazabilidad.md): RF ↔ CU ↔ RN ↔ UI.
+- [Decisiones](contexto/decisiones/): ADRs.
 
 ## Documentación existente
 
-- [Fuentes](fuentes/): documentación original del proyecto (idea, ERS, casos de uso, flujos de trabajo).
+- [Fuentes](fuentes/): documentación original del proyecto.
+  - [Idea](fuentes/idea.md)
+  - [ERS](fuentes/ers.md)
+  - [Casos de uso](fuentes/casos-de-uso.md)
 
 ## Plantillas
 
@@ -48,12 +55,30 @@
 docs/
 ├── README.md                 este índice
 ├── primeros-pasos.md
-├── fuentes/                  documentación existente del proyecto
+├── fuentes/                  documentación original (no se edita)
+│   ├── idea.md
+│   ├── ers.md
+│   └── casos-de-uso.md
 ├── contexto/
 │   ├── proyecto.md
 │   ├── arquitectura.md
+│   ├── matriz-trazabilidad.md
 │   └── decisiones/
-│       └── ADR-0001-registro-de-decisiones.md
+│       ├── ADR-0001-registro-de-decisiones.md
+│       └── ADR-0002 ... ADR-0008
+├── android/
+│   ├── estructura.md
+│   ├── ejecucion.md
+│   └── errores-comunes.md
+├── db/
+│   ├── estructura.md
+│   ├── reglas-seguridad.md
+│   ├── ejecucion.md
+│   └── errores-comunes.md
+├── infra/
+│   ├── estructura.md
+│   ├── ejecucion.md
+│   └── errores-comunes.md
 ├── reglas/
 │   ├── flujo-de-trabajo-git.md
 │   ├── estandar-commits.md

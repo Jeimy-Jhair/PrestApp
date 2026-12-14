@@ -1,66 +1,49 @@
 # Primeros pasos
 
-Qué instalar, cómo clonar, configurar el `.env` y levantar el proyecto.
+Qué instalar, cómo preparar el entorno y cómo poner en marcha PrestApp.
 
 ## 1. Prerrequisitos
 
 | Herramienta | Versión | Quién la necesita |
 |---|---|---|
 | Git | Reciente | Todos |
-| Docker Desktop | Reciente, con WSL 2 | Si el proyecto usa Docker |
-| JDK | Según stack | Backend JVM |
-| Node.js | LTS | Frontend / Tooling |
+| Android Studio | Reciente | Desarrollo de la app |
+| JDK | 17 o 21 | Compilar Android (el JDK 25 no es compatible con Android Gradle Plugin) |
+| Android SDK | API 24 mínimo | Compilar y ejecutar |
+| Firebase CLI | Reciente | Reglas, índices y emulador (`[POR CONFIRMAR]`) |
 
 ## 2. Clonar y preparar
 
 ```powershell
-gh repo create mi-proyecto --template <usuario>/plantilla-proyecto --private --clone
-cd mi-proyecto
+git clone <url-del-repositorio>
+cd PrestApp
 Copy-Item .env.example .env
-# Edita .env con tus valores
+# Edita .env solo si usas scripts locales
 ```
 
-## 3. Completar la plantilla
+La app Android se configura con `google-services.json` y `local.properties`, no con `.env`. Ambos archivos son locales y están ignorados por Git.
 
-### Proyecto nuevo
+## 3. Documentación del proyecto
 
-1. Abre `docs/plantilla/CHECKLIST-NUEVO.md` y complétalo.
-2. Pega `docs/plantilla/INICIO-CON-IA.md` en tu asistente de IA.
-3. La IA te pregunta el stack, la arquitectura y el dominio.
-4. Completa `docs/contexto/proyecto.md` y `docs/contexto/arquitectura.md`.
-5. Crea la estructura del stack y el primer issue.
-6. Configura GitHub con `docs/plantilla/CONFIGURAR-GITHUB.md`.
-
-### Proyecto existente
-
-1. Sigue `docs/plantilla/CHECKLIST-ADOPCION.md`.
-2. Coloca la documentación existente en `docs/fuentes/`.
-3. Pega `docs/plantilla/ADOPTAR-CON-IA.md` en tu asistente de IA.
-4. La IA genera `proyecto.md` y `arquitectura.md` citando fuentes.
-5. Confirma y crea issues desde los casos de uso.
+1. Lee `docs/contexto/proyecto.md` y `docs/contexto/arquitectura.md`.
+2. Revisa la documentación original en `docs/fuentes/` (idea, ERS y casos de uso).
+3. Consulta `docs/contexto/matriz-trazabilidad.md` para ubicar cada requisito.
+4. Sigue `docs/reglas/` para ramas, commits e issues.
 
 ## 4. Levantar
 
-El comando depende del stack. Ver `docs/contexto/arquitectura.md` o la guía del área correspondiente:
+El proyecto Android todavía no existe en el repositorio. Cuando se cree:
 
-- Back: `docs/backend/ejecucion.md`
-- Front: `docs/frontend/ejecucion.md`
+- Android: `docs/android/ejecucion.md`
 - Base de datos: `docs/db/ejecucion.md`
-
-Si usa Docker Compose:
-
-```powershell
-docker compose up -d --build
-```
+- Infraestructura: `docs/infra/ejecucion.md`
 
 ## 5. Verificar antes de terminar
 
-Corre los comandos de verificación de tu stack (los define `docs/contexto/arquitectura.md`):
+Los comandos de verificación se definen cuando exista el proyecto Gradle y se documentan en `AGENTS.md` y `docs/android/ejecucion.md`:
 
 ```powershell
-# Ejemplos
-./mvnw verify                # Backend Java
-npm run lint && npm run test:run && npm run build  # Frontend
+./gradlew lint testDebugUnitTest assembleDebug
 ```
 
 ## 6. Configuración recomendada de Windows
@@ -74,6 +57,7 @@ Clona en una carpeta corta y **fuera de OneDrive** (ej: `C:\dev\`).
 
 ## 7. Errores comunes
 
-- `docker` no reconocido → abre Docker Desktop y espera a que inicie.
-- Puerto ocupado → cambia el puerto en `.env` o libera el que usa.
+- `SDK location not found` → define `ANDROID_HOME` o `local.properties`.
+- Error de JDK → configura JDK 17/21 en Android Studio y `JAVA_HOME`.
+- `google-services.json` faltante → descárgalo del proyecto Firebase (`docs/infra/ejecucion.md`).
 - `Filename too long` → `git config --global core.longpaths true`.

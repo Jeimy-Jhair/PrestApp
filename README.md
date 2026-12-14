@@ -1,28 +1,30 @@
-# plantilla-proyecto
+# PrestApp
 
-Plantilla base para iniciar proyectos con el sistema de trabajo documentado: reglas de Git, commits, issues, tablero Kanban, QA, uso de IA y contexto para asistentes.
+Aplicación Android para registrar y dar seguimiento a préstamos de dinero entre personas de confianza, sin necesidad de llevar cuentas escritas o mentales.
 
-No incluye código de aplicación: el stack se agrega en cada proyecto y se documenta en `docs/contexto/arquitectura.md`.
+PrestApp permite gestionar contactos, crear préstamos entre contactos aceptados, seguir su ciclo de vida (aceptación, reporte de pago y confirmación) y conservar un historial permanente. Se apoya en Firebase: Authentication para las cuentas, Cloud Firestore como fuente de verdad y Cloud Messaging para las notificaciones.
+
+## Estado
+
+En diseño y documentación. Todavía no existe código de la aplicación en este repositorio.
+
+## Stack
+
+- Android nativo: Kotlin + Jetpack Compose (Material 3), MVVM.
+- Firebase: Authentication, Cloud Firestore y Cloud Messaging.
+- Mínimo soportado: Android 7.0 (API 24).
 
 ## Uso
 
 ### Proyecto nuevo
 
-```powershell
-gh repo create mi-proyecto --template <usuario>/plantilla-proyecto --private --clone
-```
+Este repositorio ya fue adoptado: la documentación original está en `docs/fuentes/`.
 
-Después:
+Para retomar el trabajo:
 
-1. Completa `docs/plantilla/CHECKLIST-NUEVO.md`.
-2. Pega `docs/plantilla/INICIO-CON-IA.md` en tu asistente de IA.
-3. Configura GitHub con `docs/plantilla/CONFIGURAR-GITHUB.md`.
-
-### Proyecto existente
-
-1. Sigue `docs/plantilla/CHECKLIST-ADOPCION.md`.
-2. Coloca la documentación existente en `docs/fuentes/`.
-3. Pega `docs/plantilla/ADOPTAR-CON-IA.md` en tu asistente.
+1. Lee `docs/contexto/proyecto.md` y `docs/contexto/arquitectura.md`.
+2. Revisa `docs/fuentes/` (idea, ERS y casos de uso).
+3. Sigue `docs/reglas/` para ramas, commits e issues.
 
 ## Estructura
 
@@ -30,8 +32,11 @@ Después:
 .
 ├── .github/                  plantillas de issues y Pull Requests
 ├── docs/
-│   ├── contexto/             proyecto y arquitectura
-│   ├── fuentes/              documentación existente del proyecto
+│   ├── contexto/             proyecto, arquitectura y decisiones
+│   ├── fuentes/              documentación original del proyecto
+│   ├── android/              documentación del área Android
+│   ├── db/                   modelo Firestore y reglas de seguridad
+│   ├── infra/                Firebase, CI y despliegue
 │   ├── plantilla/            guías y plantillas de documentos
 │   └── reglas/               flujo de Git, commits, issues y uso de IA
 ├── AGENTS.md                 reglas para asistentes de IA
@@ -45,6 +50,7 @@ Después:
 - [Documentación](docs/README.md)
 - [Proyecto](docs/contexto/proyecto.md)
 - [Arquitectura](docs/contexto/arquitectura.md)
+- [Trazabilidad](docs/contexto/matriz-trazabilidad.md)
 - [Reglas de trabajo](docs/reglas/)
 
 ---
