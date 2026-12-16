@@ -1,6 +1,6 @@
 # Base de datos: estructura
 
-Modelo de datos de PrestApp en Cloud Firestore. Los nombres de campos usan el dominio en español. **Las reglas de aplicación (`firestore.rules`) todavía no existen**; se crean en la fase de implementación.
+Modelo de datos de PrestApp en Cloud Firestore. Los nombres de campos usan el dominio en español. Las reglas de seguridad vigentes están en `firestore.rules` (ver `docs/db/reglas-seguridad.md`).
 
 Convenciones:
 

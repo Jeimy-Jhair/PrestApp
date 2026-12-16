@@ -1,6 +1,12 @@
 # Base de datos: reglas de seguridad
 
-Diseño previsto de las reglas de Firestore. **Las reglas todavía no están implementadas** (`firestore.rules` se crea en la fase de implementación). Este documento define qué debe cumplir cada colección.
+Reglas de Firestore de PrestApp. La fuente de verdad es `firestore.rules` en la raíz del repositorio; este documento describe qué debe cumplir cada colección. Las reglas se aplican en modo producción desde el inicio: lo que no está permitido explícitamente queda denegado.
+
+Implementado en `firestore.rules`:
+
+- `usuarios/{uid}`: solo el dueño autenticado lee, crea y actualiza su documento. Valida campos exactos, `uid` igual al ID del documento, correo en minúsculas, nombres de 1 a 50 caracteres, `prestAppId` con formato `^PA-[A-Z0-9]{6}$`, fechas de tipo timestamp e inmutabilidad de `uid`, `correo`, `nombreReal`, `apellidoReal`, `prestAppId` y `creadoEn` al actualizar. `delete` denegado.
+
+El resto de colecciones de la matriz se implementará en los sprints correspondientes.
 
 Principios:
 
@@ -13,7 +19,7 @@ Principios:
 
 | Colección | Leer | Crear | Actualizar | Eliminar |
 |---|---|---|---|---|
-| `usuarios/{uid}` | Solo el dueño | El dueño en el registro | Solo el dueño; `nombreReal`, `apellidoReal`, `correo` y `prestAppId` inmutables | Solo el dueño (`[POR CONFIRMAR]` si se permite) |
+| `usuarios/{uid}` | Solo el dueño | El dueño en el registro | Solo el dueño; `uid`, `nombreReal`, `apellidoReal`, `correo`, `prestAppId` y `creadoEn` inmutables | Denegado (`[POR CONFIRMAR]` si se permite eliminar cuenta) |
 | `perfilesPublicos/{uid}` | Autenticados | El dueño | Solo el dueño | Solo el dueño |
 | `indicesUsuarios/{clave}` | `get` autenticado, `list` denegado | El dueño en el registro | Denegado | Denegado |
 | `solicitudesContacto/{id}` | Emisor o receptor | Emisor, con datos válidos | Receptor solo para responder; emisor solo si se acuerda | Denegado (`[POR CONFIRMAR]`) |

@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid} {
+      allow read: if esPropietario(uid);
+      allow create: if esPropietario(uid) && datosValidos();
+      allow update: if esPropietario(uid) && datosValidos() && camposInmutables();
+      allow delete: if false;
+    }
+
+    function esPropietario(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function datosValidos() {
+      let datos = request.resource.data;
+      return datos.keys().hasAll(['uid', 'correo', 'nombreReal', 'apellidoReal', 'nombreMostrado', 'prestAppId', 'creadoEn', 'actualizadoEn'])
+        && datos.keys().hasOnly(['uid', 'correo', 'nombreReal', 'apellidoReal', 'nombreMostrado', 'prestAppId', 'creadoEn', 'actualizadoEn'])
+        && datos.uid == uid
+        && datos.correo is string
+        && datos.correo == datos.correo.lower()
+        && datos.correo.size() <= 254
+        && datos.nombreReal is string
+        && datos.nombreReal.size() > 0
+        && datos.nombreReal.size() <= 50
+        && datos.apellidoReal is string
+        && datos.apellidoReal.size() > 0
+        && datos.apellidoReal.size() <= 50
+        && datos.nombreMostrado is string
+        && datos.nombreMostrado.matches('.*\\S.*')
+        && datos.nombreMostrado.size() <= 50
+        && datos.prestAppId is string
+        && datos.prestAppId.matches('^PA-[A-Z0-9]{6}$')
+        && datos.creadoEn is timestamp
+        && datos.actualizadoEn is timestamp;
+    }
+
+    function camposInmutables() {
+      let anterior = resource.data;
+      let nuevo = request.resource.data;
+      return nuevo.uid == anterior.uid
+        && nuevo.correo == anterior.correo
+        && nuevo.nombreReal == anterior.nombreReal
+        && nuevo.apellidoReal == anterior.apellidoReal
+        && nuevo.prestAppId == anterior.prestAppId
+        && nuevo.creadoEn == anterior.creadoEn
+        && nuevo.actualizadoEn >= anterior.actualizadoEn;
+    }
+  }
+}
