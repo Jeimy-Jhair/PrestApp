@@ -6,7 +6,7 @@ Pasos para dejar listo el repositorio tras crearlo desde la plantilla.
 
 En *Settings → General → Default branch*: cambia a **`develop`**.
 
-> Necesario para que `Cierra #<número>` funcione al fusionar en `develop` y para que los PR se abran hacia `develop` por defecto.
+> Necesario para que `Closes #<número>` funcione al fusionar en `develop` y para que los PR se abran hacia `develop` por defecto.
 
 ## 2. Labels (Etiquetas)
 

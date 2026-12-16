@@ -1,6 +1,6 @@
 ## Issue
 
-Cierra #<!-- número del issue -->
+Closes #<!-- número del issue -->
 
 ## Qué cambia
 
