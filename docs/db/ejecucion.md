@@ -1,6 +1,6 @@
 # Base de datos: ejecución
 
-Cómo preparar Cloud Firestore para PrestApp. El proyecto Firebase aún no existe; estos pasos se ejecutan en la fase de implementación.
+Cómo preparar Cloud Firestore para PrestApp. El proyecto Firebase (`prestapp-dev-3db93`) ya está creado con Authentication (correo/contraseña), Firestore en modo producción y Cloud Messaging habilitados.
 
 ## 1. Crear el proyecto Firebase
 
@@ -22,16 +22,17 @@ El modelo está documentado en `docs/db/estructura.md`. Firestore no requiere sc
 
 ## 4. Reglas e índices
 
-Cuando se implementen:
+Las reglas vigentes viven en `firestore.rules` en la raíz del repositorio y se publican en Firebase Console → Firestore → Reglas (o con Firebase CLI):
 
 ```powershell
 firebase login
-firebase use prestapp-dev
+firebase use prestapp-dev-3db93
 firebase deploy --only firestore:rules
-firebase deploy --only firestore:indexes
 ```
 
-Los archivos previstos son `firestore.rules` y `firestore.indexes.json` en la raíz del proyecto.
+Los índices se declararán en `firestore.indexes.json` cuando se creen las primeras consultas compuestas.
+
+La base está en modo producción: cualquier colección sin regla explícita queda denegada. Al agregar una colección nueva, se actualiza `firestore.rules` en el mismo PR.
 
 ## 5. Emulador local (recomendado para pruebas)
 
@@ -47,4 +48,4 @@ La app se conecta al emulador durante las pruebas (`[POR DEFINIR]` la configurac
 
 No se precargan datos de catálogo. Para pruebas se crean usuarios y préstamos desde la app o desde el emulador.
 
-> Estado actual: pendiente. No hay proyecto Firebase ni código que consuma Firestore.
+> Estado actual: proyecto Firebase creado, reglas de `usuarios/{uid}` aplicadas y Firebase integrado en la app. Falta el código que consume Firestore (CU-01).
