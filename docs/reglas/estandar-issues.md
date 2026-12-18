@@ -107,10 +107,10 @@ Un issue está terminado cuando:
 
 ## 8. Enlace entre issue, rama, commit y PR
 
-| Elemento | Cómo referencia al issue |
-|---|---|
+| Elemento | Cómo referencia al issue                                   |
+|---|------------------------------------------------------------|
 | Rama | `feature/CU09-crear-prestamo` o `fix/45-ranking-duplicado` |
-| Commit | Pie `Refs #12` o `Cierra #12` |
-| Pull Request | `Cierra #12` en la descripción |
+| Commit | Pie `Refs #12` o `Closes #12`                               |
+| Pull Request | `Closes #12` en la descripción                              |
 
-Con `Cierra #12` en el PR, GitHub cierra el issue al fusionarlo en `develop` (la rama por defecto del repositorio) y lo muestra enlazado en ambos lados. El tablero lo mueve entonces a *En QA*.
+Con `Closes #12` en el PR, GitHub cierra el issue al fusionarlo en `develop` (la rama por defecto del repositorio) y lo muestra enlazado en ambos lados. El tablero lo mueve entonces a *En QA*.

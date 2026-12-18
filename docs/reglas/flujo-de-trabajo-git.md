@@ -74,7 +74,7 @@ develop ──┬─────────────────────
   ```
   feat(app): registra préstamos con validación de monto (CU-09)
   ```
-- **Descripción:** se llena con la plantilla e incluye `Cierra #<número>` para que el issue se cierre solo al fusionar.
+- **Descripción:** se llena con la plantilla e incluye `Closes #<número>` para que el issue se cierre solo al fusionar.
 - **Tamaño:** un PR resuelve un solo issue. Si pasa de unas 400 líneas cambiadas, conviene dividirlo.
 - **Borrador:** si quieres comentarios antes de terminar, ábrelo como *Draft*.
 
@@ -138,7 +138,7 @@ En GitHub, *Settings → Rules → Rulesets → New branch ruleset*, uno para `m
 
 En *Settings → General*:
 
-- **Default branch:** `develop`. Necesario para que `Cierra #<número>` cierre el issue al fusionar el PR en `develop`, y para que los PR se abran hacia `develop` por defecto.
+- **Default branch:** `develop`. Necesario para que `Closes #<número>` cierre el issue al fusionar el PR en `develop`, y para que los PR se abran hacia `develop` por defecto.
 
 En *Settings → General → Pull Requests*:
 

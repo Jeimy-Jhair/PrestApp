@@ -29,7 +29,7 @@ Si el usuario enviaba el formulario dos veces seguidas, se creaban dos
 actividades y la comunidad sumaba el doble de puntos. Ahora se valida
 que no exista otra actividad igual en el mismo huerto y fecha.
 
-Cierra #45
+Closes #45
 ```
 
 ## 2. Tipo
@@ -82,7 +82,7 @@ Si un commit toca varias partes a la vez, se omite el ámbito: `feat: muestra el
 ## 5. Cuerpo y pie
 
 - El **cuerpo** es opcional. Se usa cuando el porqué del cambio no es evidente. Va separado de la descripción por una línea en blanco.
-- El **pie** enlaza issues: `Cierra #45` cierra el issue cuando el cambio llega a `develop`; `Refs #45` solo lo menciona.
+- El **pie** enlaza issues: `Closes #45` cierra el issue cuando el cambio llega a `develop`; `Refs #45` solo lo menciona.
 - Un cambio que rompe algo que otros usan (por ejemplo, se renombra un campo de la API que el front ya consume) lleva `!` después del ámbito y lo explica en el pie:
   ```
   feat(back)!: renombra nombreComunidad a nombre en ComunidadResponse
