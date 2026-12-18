@@ -148,7 +148,7 @@ Tokens del dispositivo para enviar push. Solo los administra su dueño.
 | `contactos` | `usuarios` array-contains | Contactos del usuario (RF-013) |
 | `notificaciones/{uid}/items` | `leida` ASC, `creadaEn` DESC | Bandeja |
 
-Los índices se declaran en `firestore.indexes.json` al crear el proyecto Firebase.
+Los índices se declaran en `firestore.indexes.json` cuando se creen las primeras consultas compuestas.
 
 ## Datos que NO se guardan
 
