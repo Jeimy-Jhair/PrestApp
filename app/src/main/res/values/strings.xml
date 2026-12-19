@@ -3,4 +3,11 @@
     <string name="app_name" translatable="false">PrestApp</string>
     <string name="inicio_titulo">Inicio</string>
     <string name="inicio_descripcion">Registra y da seguimiento a tus préstamos de confianza.</string>
+    <string name="inicio_sesion_titulo">Inicio de sesión</string>
+    <string name="inicio_sesion_descripcion">Ingresa a tu cuenta para continuar.</string>
+    <string name="inicio_sesion_iniciar">Iniciar sesión</string>
+    <string name="registro_titulo">Registro</string>
+    <string name="registro_descripcion">Crea una cuenta para empezar.</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="ya_tengo_cuenta">Ya tengo cuenta</string>
 </resources>

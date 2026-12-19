@@ -2,4 +2,11 @@
 <resources>
     <string name="inicio_titulo">Home</string>
     <string name="inicio_descripcion">Track and manage your trusted loans.</string>
+    <string name="inicio_sesion_titulo">Sign in</string>
+    <string name="inicio_sesion_descripcion">Sign in to your account to continue.</string>
+    <string name="inicio_sesion_iniciar">Log in</string>
+    <string name="registro_titulo">Create account</string>
+    <string name="registro_descripcion">Create an account to get started.</string>
+    <string name="registrarse">Sign up</string>
+    <string name="ya_tengo_cuenta">I already have an account</string>
 </resources>
