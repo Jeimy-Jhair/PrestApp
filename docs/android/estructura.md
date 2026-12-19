@@ -1,6 +1,6 @@
 # Android: estructura
 
-Estructura acordada para la app Android de PrestApp. **Todavía no existe el proyecto Gradle en el repositorio**; este documento es la referencia para crearlo.
+Estructura de la app Android de PrestApp. El proyecto Gradle ya existe en el repositorio: módulo `app/`, paquete `com.prestapp.app`.
 
 ## Stack
 
@@ -8,17 +8,29 @@ Estructura acordada para la app Android de PrestApp. **Todavía no existe el pro
 - Firebase Authentication, Cloud Firestore y Firebase Cloud Messaging.
 - Mínimo Android 7.0 (API 24). Paquete `com.prestapp.app`.
 
-## Estructura de paquetes propuesta
+## Estructura actual
 
 ```text
 app/src/main/java/com/prestapp/app/
 ├── PrestApp.kt                 Application
 ├── MainActivity.kt
 ├── core/
+│   └── ui/theme/               tema Material 3
+└── presentation/
+    └── inicio/                 InicioScreen
+```
+
+## Estructura prevista
+
+Diseño acordado para cuando estén todos los casos de uso. Los paquetes que no aparecen en la estructura actual todavía no existen: se crean con el issue que los implemente. `core/util/` se agrega cuando se cree su primera utilidad. De las pantallas de la ERS, hoy solo existe `InicioScreen` (UI-02); la tabla de abajo indica dónde vivirá cada una.
+
+```text
+app/src/main/java/com/prestapp/app/
+├── core/
 │   ├── navegacion/             rutas y NavHost
 │   ├── ui/                     tema, componentes compartidos
 │   ├── resultado/              Resultado y errores de dominio
-│   └── util/                   fechas, dinero, validadores
+│   └── util/                   (se agrega con la primera utilidad)
 ├── domain/
 │   ├── modelo/                 Usuario, Contacto, SolicitudContacto,
 │   │                           Prestamo, EstadoPrestamo, Moneda, Notificacion

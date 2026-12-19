@@ -47,5 +47,3 @@ La app se conecta al emulador durante las pruebas (`[POR DEFINIR]` la configurac
 ## 6. Datos de prueba
 
 No se precargan datos de catálogo. Para pruebas se crean usuarios y préstamos desde la app o desde el emulador.
-
-> Estado actual: proyecto Firebase creado, reglas de `usuarios/{uid}` aplicadas y Firebase integrado en la app. Falta el código que consume Firestore (CU-01).

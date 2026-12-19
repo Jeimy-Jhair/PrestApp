@@ -8,11 +8,11 @@ App Android nativa en Kotlin + Jetpack Compose con MVVM, apoyada en Firebase (Au
 
 | Capa | Tecnología | Versión | Notas |
 |---|---|---|---|
-| App / Frontend | Android nativo: Kotlin + Jetpack Compose (Material 3) | `[POR DEFINIR]` | Patrón MVVM exigido por la ERS. (docs/fuentes/ers.md#2.4) |
-| Backend | Firebase: Authentication, Cloud Firestore, Cloud Messaging | Servicios gestionados | No hay servidor propio. (docs/fuentes/ers.md#2.1) |
+| App / Frontend | Android nativo: Kotlin + Jetpack Compose (Material 3) | Kotlin 2.5.0, AGP 9.5.3, Gradle 9.9.4, Compose BOM 2026.12.00, compileSdk 37.1, targetSdk 37, minSdk 24 | Patrón MVVM exigido por la ERS. (docs/fuentes/ers.md#2.4) |
+| Backend | Firebase: Authentication, Cloud Firestore, Cloud Messaging | Firebase BOM 35.3.0 | No hay servidor propio. (docs/fuentes/ers.md#2.1) |
 | Base de datos | Cloud Firestore (NoSQL, offline persistence) | Servicios gestionados | Fuente de verdad. (RN-030) |
-| Pruebas | `[POR DEFINIR]` | | Propuesta en la sección 8. |
-| Infraestructura | Firebase + distribución Android (Play Console / APK) | `[POR DEFINIR]` | Ver `docs/infra/estructura.md`. |
+| Pruebas | JUnit 4 (unitarias); Compose UI Test + Espresso (instrumentadas) | | Propuesta en la sección 8. |
+| Infraestructura | Firebase + distribución Android (Play Console / APK) | GitHub Actions (`.github/workflows/ci.yml`) | Ver `docs/infra/estructura.md`. |
 | Observabilidad | `[POR CONFIRMAR]` | | La ERS no define herramientas de observabilidad. |
 
 - **Mínimo soportado:** Android 7.0 (API 24). (RNF-015)
@@ -38,7 +38,7 @@ App Android nativa en Kotlin + Jetpack Compose con MVVM, apoyada en Firebase (Au
 | `domain` | Modelos (`Usuario`, `Contacto`, `SolicitudContacto`, `Prestamo`, `EstadoPrestamo`, `Moneda`, `Notificacion`), reglas de transición, interfaces de repositorio y casos de uso por CU. | No importa Android, Firebase ni Compose. |
 | `data` | Implementaciones de repositorios, datasources de Firebase, mapeos y manejo de errores de red. | No conoce ViewModels ni pantallas. |
 | `presentation` | Pantallas Compose y ViewModels por funcionalidad: autenticación, inicio, contactos, préstamos, pagos, historial, perfil y notificaciones. | No accede directamente a Firestore. |
-| `di` | Contenedor de dependencias (manual o Hilt; `[POR DEFINIR]`). | No contiene lógica. |
+| `di` | Contenedor de dependencias manual en `di/ContenedorDependencias.kt`. | No contiene lógica. |
 
 ## 4. Reglas de dependencia
 
@@ -60,7 +60,7 @@ App Android nativa en Kotlin + Jetpack Compose con MVVM, apoyada en Firebase (Au
 | Estado de UI | `StateFlow` con un `UiState` sellado por pantalla |
 | Errores | Resultado sellado (`Resultado`) mapeado a mensajes de usuario |
 | Validación | Funciones del dominio reutilizables (monto, transiciones, roles) |
-| Inyección | `[POR DEFINIR]` (manual vs Hilt) |
+| Inyección | Manual: contenedor en `di/ContenedorDependencias.kt` (sin Hilt) |
 | Logging | Logging de Android estructurado; nunca `System.out` ni `print` |
 | Fechas | Timestamps UTC generados por el sistema (servidor), nunca por el usuario |
 | Dinero | Entero en centavos de USD para evitar errores de punto flotante (ver ADR-0006) |
@@ -86,7 +86,7 @@ No existe una API REST propia: la app consume los SDK de Firebase.
 |---|---|
 | Estilo | SDK de Firebase (Auth, Firestore, FCM) |
 | Contrato | Colecciones y campos documentados en `docs/db/estructura.md` |
-| Versionado | `[POR DEFINIR]` para las reglas de seguridad y el esquema de datos |
+| Versionado | Reglas de seguridad en `firestore.rules` (raíz del repositorio, versionado en Git); esquema de datos en `docs/db/estructura.md` |
 | Errores | Se mapean los códigos de Firebase a mensajes claros en español/inglés |
 | Seguridad | Reglas de Firestore + Firebase Authentication; ver `docs/db/reglas-seguridad.md` |
 | Roles | Prestamista y deudor, determinados por los campos del préstamo |
