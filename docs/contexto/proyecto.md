@@ -12,7 +12,7 @@ Aplicación Android para registrar y dar seguimiento a préstamos de dinero entr
 | **Propósito** | Gestionar préstamos personales de dinero entre usuarios que mantienen una relación de contacto aceptada mutuamente, registrando el ciclo de vida completo (creación, aceptación, reporte de pago y confirmación) y conservando un historial permanente. (docs/fuentes/ers.md#1.1, #1.2) |
 | **Alcance actual** | Aplicación móvil Android con autenticación por correo y contraseña, perfil de usuario, gestión de contactos, préstamos, reporte y confirmación de pagos, historial, notificaciones push y consulta offline de información previamente sincronizada. (docs/fuentes/ers.md#1.2, #2.1) |
 | **Fuera de alcance** | Transferencia real de dinero, pagos parciales, intereses, fechas de vencimiento, manejo de varias monedas, evidencia o comprobantes de pago, acceso a contactos nativos, cámara, micrófono, galería, GPS o Bluetooth. (docs/fuentes/ers.md#1.2, #2.4, RN-013, RN-014, RN-015) |
-| **Estado** | En diseño. El repositorio contiene documentación; todavía no existe código de la aplicación. |
+| **Estado** | En desarrollo. App Android creada en `app/` (paquete `com.prestapp.app`) e integrada con Firebase (Authentication, Firestore y FCM); CI en GitHub Actions. |
 | **Versión** | ERS 1.0 (docs/fuentes/ers.md) |
 
 ## 2. Usuarios y Actores
@@ -131,7 +131,7 @@ La ERS define RN-001 a RN-034 en su sección 3.4 y es la **referencia canónica*
 - ERS: `docs/fuentes/ers.md`
 - Casos de uso: `docs/fuentes/casos-de-uso.md`
 - Flujo de trabajo: `docs/reglas/`
-- Código: `[POR DEFINIR]` (aún no existe)
+- Código: `app/`
 
 > Si `docs/fuentes/` está vacía, este documento se completa a mano con la IA usando `INICIO-CON-IA.md`.
 
@@ -162,6 +162,6 @@ La ERS define RN-001 a RN-034 en su sección 3.4 y es la **referencia canónica*
 
 ## 8. Estado y enlaces
 
-- Issues relevantes: `[POR DEFINIR]`
+- Issues relevantes: https://github.com/Jeimy-Jhair/PrestApp/issues
 - Documentos relacionados: `docs/contexto/arquitectura.md`, `docs/contexto/matriz-trazabilidad.md`, `docs/android/`, `docs/db/`, `docs/infra/`
-- Última actualización: 2026-12-13
+- Última actualización: 2026-12-21

@@ -100,7 +100,7 @@ Antes de hacer commit de código generado con IA, se revisa:
 - [ ] No agregó dependencias ni cambió archivos que no pidió el issue.
 - [ ] Respeta la arquitectura, capas y módulos.
 - [ ] Las pruebas pasan sin haber cambiado lo que esperan.
-- [ ] Verificación del stack: `[POR DEFINIR]`.
+- [ ] Verificación del stack: `.\gradlew.bat assembleDebug testDebugUnitTest lint`.
 
 **Lo que se detecta solo:**
 - TypeScript / linter hacen fallar el `build` si queda una variable o un parámetro sin usar.

@@ -7,7 +7,7 @@ Aplicación Android para registrar y dar seguimiento a préstamos de dinero entr
 - App: Android nativo con Kotlin + Jetpack Compose (Material 3), patrón MVVM.
 - Back: Firebase Authentication, Cloud Firestore y Firebase Cloud Messaging.
 - Base de datos: Cloud Firestore (fuente de verdad, con persistencia offline).
-- Pruebas: `[POR DEFINIR]` — ver `docs/android/estructura.md`.
+- Pruebas: JUnit 4 (unitarias) y Compose UI Test + Espresso (instrumentadas); comandos en `docs/android/ejecucion.md`.
 - Mínimo soportado: Android 7.0 (API 24). Paquete: `com.prestapp.app`.
 
 La descripción completa está en `docs/contexto/arquitectura.md`.
@@ -29,7 +29,7 @@ El detalle está en `docs/android/ejecucion.md`.
 - `docs/scrum/` → plan de transición a Scrum y artefactos de sprint.
 - `docs/android/`, `docs/db/`, `docs/infra/` → documentación por área.
 - `.github/` → plantillas de issues y Pull Requests.
-- Código de la app → `[POR DEFINIR]` (aún no existe).
+- Código de la app → `app/` (proyecto Android creado).
 
 ## Reglas no negociables
 
