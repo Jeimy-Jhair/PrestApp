@@ -21,6 +21,7 @@
     <string name="error_contrasena_sin_mayuscula">Password must include at least one uppercase letter.</string>
     <string name="error_contrasena_sin_minuscula">Password must include at least one lowercase letter.</string>
     <string name="error_contrasena_sin_numero">Password must include at least one number.</string>
+    <string name="error_credenciales_invalidas">Incorrect email or password.</string>
     <string name="error_correo_ya_registrado">This email is already registered.</string>
     <string name="error_sin_conexion">No connection. Check your internet and try again.</string>
     <string name="error_desconocido">Something went wrong. Please try again.</string>
