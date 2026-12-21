@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -12,6 +13,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.prestapp.app.di.ContenedorDependencias
 import com.prestapp.app.presentation.autenticacion.InicioSesionScreen
+import com.prestapp.app.presentation.autenticacion.InicioSesionViewModel
 import com.prestapp.app.presentation.autenticacion.RegistroScreen
 import com.prestapp.app.presentation.autenticacion.RegistroViewModel
 import com.prestapp.app.presentation.inicio.InicioScreen
@@ -22,15 +24,33 @@ fun PrestAppNavHost(
     modifier: Modifier = Modifier,
 ) {
     val navController = rememberNavController()
+    val destinoInicial by produceState<String?>(initialValue = null) {
+        value = if (contenedor.obtenerSesionCaso() != null) Ruta.Inicio.ruta else Ruta.InicioSesion.ruta
+    }
+    val destino = destinoInicial ?: return
 
     NavHost(
         navController = navController,
-        startDestination = Ruta.InicioSesion.ruta,
+        startDestination = destino,
         modifier = modifier,
     ) {
         composable(Ruta.InicioSesion.ruta) {
+            val inicioSesionViewModel: InicioSesionViewModel = viewModel(
+                factory = InicioSesionViewModel.fabrica(contenedor.iniciarSesionCaso),
+            )
+            val estadoInicioSesion by inicioSesionViewModel.estado.collectAsState()
+
+            LaunchedEffect(estadoInicioSesion.sesionIniciada) {
+                if (estadoInicioSesion.sesionIniciada) {
+                    navController.navegarAInicio()
+                }
+            }
+
             InicioSesionScreen(
-                onIniciarSesion = { navController.navegarAInicio() },
+                estado = estadoInicioSesion,
+                alCambiarCorreo = inicioSesionViewModel::alCambiarCorreo,
+                alCambiarContrasena = inicioSesionViewModel::alCambiarContrasena,
+                alIniciarSesion = inicioSesionViewModel::alIniciarSesion,
                 onRegistrarse = { navController.navigate(Ruta.Registro.ruta) },
             )
         }

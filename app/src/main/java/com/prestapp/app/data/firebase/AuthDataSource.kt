@@ -78,6 +78,7 @@ class AuthDataSource {
         "auth/network-request-failed",
         -> ErrorDominio.SinConexion
         "ERROR_INVALID_LOGIN_CREDENTIALS",
+        "ERROR_INVALID_CREDENTIAL",
         "ERROR_WRONG_PASSWORD",
         "ERROR_USER_NOT_FOUND",
         "ERROR_INVALID_EMAIL",
