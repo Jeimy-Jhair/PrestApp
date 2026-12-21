@@ -10,4 +10,19 @@
     <string name="registro_descripcion">Crea una cuenta para empezar.</string>
     <string name="registrarse">Registrarse</string>
     <string name="ya_tengo_cuenta">Ya tengo cuenta</string>
+    <string name="registro_nombre_real">Nombre real</string>
+    <string name="registro_apellido_real">Apellido real</string>
+    <string name="registro_nombre_mostrado">Nombre mostrado</string>
+    <string name="registro_correo">Correo electrónico</string>
+    <string name="registro_contrasena">Contraseña</string>
+    <string name="error_campo_obligatorio">Este campo es obligatorio.</string>
+    <string name="error_longitud_maxima">No puede superar los 50 caracteres.</string>
+    <string name="error_formato_correo">Ingresa un correo válido.</string>
+    <string name="error_contrasena_corta">La contraseña debe tener al menos 8 caracteres.</string>
+    <string name="error_contrasena_sin_mayuscula">La contraseña debe incluir al menos una mayúscula.</string>
+    <string name="error_contrasena_sin_minuscula">La contraseña debe incluir al menos una minúscula.</string>
+    <string name="error_contrasena_sin_numero">La contraseña debe incluir al menos un número.</string>
+    <string name="error_correo_ya_registrado">Este correo ya está registrado.</string>
+    <string name="error_sin_conexion">No hay conexión. Revisa tu internet e inténtalo de nuevo.</string>
+    <string name="error_desconocido">Ocurrió un error. Inténtalo de nuevo.</string>
 </resources>
