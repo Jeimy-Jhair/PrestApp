@@ -22,7 +22,7 @@ app/src/main/java/com/prestapp/app/
 
 ## Estructura prevista
 
-Diseño acordado para cuando estén todos los casos de uso. Los paquetes que no aparecen en la estructura actual todavía no existen: se crean con el issue que los implemente. `core/util/` se agrega cuando se cree su primera utilidad. De las pantallas de la ERS, hoy solo existe `InicioScreen` (UI-02); la tabla de abajo indica dónde vivirá cada una.
+Diseño acordado para cuando estén todos los casos de uso. Los paquetes que no aparecen en la estructura actual se crean con el issue que los implemente. `core/util/` se agrega cuando se cree su primera utilidad. De las pantallas de la ERS, hoy solo existe `InicioScreen` (UI-02); la tabla de abajo indica dónde vivirá cada una.
 
 ```text
 app/src/main/java/com/prestapp/app/

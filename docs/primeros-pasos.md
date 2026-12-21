@@ -32,15 +32,13 @@ La app Android se configura con `google-services.json` y `local.properties`, no 
 
 ## 4. Levantar
 
-El proyecto Android todavía no existe en el repositorio. Cuando se cree:
-
 - Android: `docs/android/ejecucion.md`
 - Base de datos: `docs/db/ejecucion.md`
 - Infraestructura: `docs/infra/ejecucion.md`
 
 ## 5. Verificar antes de terminar
 
-Los comandos de verificación se definen cuando exista el proyecto Gradle y se documentan en `AGENTS.md` y `docs/android/ejecucion.md`:
+Los comandos de verificación están definidos y se documentan en `AGENTS.md` y `docs/android/ejecucion.md`:
 
 ```powershell
 ./gradlew lint testDebugUnitTest assembleDebug

@@ -14,8 +14,6 @@
 | Base de datos | [estructura](db/estructura.md) | [ejecución](db/ejecucion.md) | [errores comunes](db/errores-comunes.md) |
 | Infraestructura | [estructura](infra/estructura.md) | [ejecución](infra/ejecucion.md) | [errores comunes](infra/errores-comunes.md) |
 
-> El proyecto Android aún no existe en el repositorio; estos documentos describen lo acordado y se completan al implementar.
-
 ## Reglas de trabajo
 
 - [Flujo de trabajo con Git](reglas/flujo-de-trabajo-git.md): ramas, Pull Requests, revisión y cierre de incrementos.

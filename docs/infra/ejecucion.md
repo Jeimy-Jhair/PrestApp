@@ -1,6 +1,6 @@
 # Infraestructura: ejecución
 
-Pasos para preparar Firebase y distribuir PrestApp. Pendiente de ejecutar: el proyecto Firebase todavía no existe.
+Pasos para preparar Firebase y distribuir PrestApp.
 
 ## 1. Proyecto Firebase
 
@@ -25,8 +25,6 @@ El detalle de Firestore está en `docs/db/ejecucion.md`.
 
 ## 4. Compilar y firmar
 
-Cuando exista el proyecto Android:
-
 ```powershell
 ./gradlew assembleDebug     # APK de prueba
 ./gradlew bundleRelease     # AAB de producción (requiere keystore)
@@ -44,4 +42,8 @@ La clave de firma se guarda fuera del repositorio y se documenta su ubicación l
 
 ## 6. Integración continua
 
-`[POR CONFIRMAR]` flujo de GitHub Actions para compilar, ejecutar pruebas unitarias y lint en cada Pull Request. Se documenta cuando exista código.
+El flujo de GitHub Actions está en `.github/workflows/ci.yml` y se ejecuta en cada Pull Request y push a `main` y `develop`:
+
+- Configura JDK 21 (Temurin) y Gradle.
+- Prepara `app/google-services.json` desde el secreto `GOOGLE_SERVICES_JSON`; si no está disponible usa `app/google-services.ci.json`.
+- Ejecuta `./gradlew assembleDebug testDebugUnitTest lint`.
