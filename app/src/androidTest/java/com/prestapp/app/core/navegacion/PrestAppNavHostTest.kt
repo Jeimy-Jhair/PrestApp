@@ -1,7 +1,9 @@
 package com.prestapp.app.core.navegacion
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.prestapp.app.MainActivity
@@ -47,19 +49,22 @@ class PrestAppNavHostTest {
     }
 
     @Test
-    fun alRegistrarseNavegaAInicioYLimpiaElBackStack() {
+    fun alRegistrarseConFormularioVacioMuestraErroresYNoNavegaAInicio() {
         val registrarse = composeRule.activity.getString(R.string.registrarse)
         val registro = composeRule.activity.getString(R.string.registro_descripcion)
         val inicio = composeRule.activity.getString(R.string.inicio_descripcion)
+        val obligatorio = composeRule.activity.getString(R.string.error_campo_obligatorio)
+        val formatoCorreo = composeRule.activity.getString(R.string.error_formato_correo)
+        val contrasenaCorta = composeRule.activity.getString(R.string.error_contrasena_corta)
 
         composeRule.onNodeWithText(registrarse).performClick()
         composeRule.onNodeWithText(registro).assertIsDisplayed()
 
         composeRule.onNodeWithText(registrarse).performClick()
-        composeRule.onNodeWithText(inicio).assertIsDisplayed()
-
-        presionarAtras()
-        assertTrue(composeRule.activity.isFinishing)
+        composeRule.onAllNodesWithText(obligatorio).assertCountEquals(3)
+        composeRule.onNodeWithText(formatoCorreo).assertIsDisplayed()
+        composeRule.onNodeWithText(contrasenaCorta).assertIsDisplayed()
+        composeRule.onNodeWithText(inicio).assertDoesNotExist()
     }
 
     private fun presionarAtras() {
