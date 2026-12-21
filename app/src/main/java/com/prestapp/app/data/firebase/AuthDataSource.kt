@@ -2,6 +2,7 @@ package com.prestapp.app.data.firebase
 
 import com.prestapp.app.core.resultado.ErrorDominio
 import com.prestapp.app.core.resultado.Resultado
+import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.CancellationException
@@ -18,6 +19,8 @@ class AuthDataSource {
         } else {
             Resultado.Error(ErrorDominio.ErrorDesconocido)
         }
+    } catch (excepcion: FirebaseNetworkException) {
+        Resultado.Error(ErrorDominio.SinConexion)
     } catch (excepcion: FirebaseAuthException) {
         Resultado.Error(errorDeRegistro(excepcion.errorCode))
     } catch (excepcion: CancellationException) {
@@ -34,6 +37,8 @@ class AuthDataSource {
         } else {
             Resultado.Error(ErrorDominio.CredencialesInvalidas)
         }
+    } catch (excepcion: FirebaseNetworkException) {
+        Resultado.Error(ErrorDominio.SinConexion)
     } catch (excepcion: FirebaseAuthException) {
         Resultado.Error(errorDeInicioSesion(excepcion.errorCode))
     } catch (excepcion: CancellationException) {
@@ -50,6 +55,8 @@ class AuthDataSource {
             usuario.delete().await()
             Resultado.Exito(Unit)
         }
+    } catch (excepcion: FirebaseNetworkException) {
+        Resultado.Error(ErrorDominio.SinConexion)
     } catch (excepcion: CancellationException) {
         throw excepcion
     } catch (excepcion: Exception) {
@@ -60,12 +67,16 @@ class AuthDataSource {
 
     private fun errorDeRegistro(codigo: String?): ErrorDominio = when (codigo) {
         "ERROR_EMAIL_ALREADY_IN_USE" -> ErrorDominio.CorreoYaRegistrado
-        "ERROR_NETWORK_REQUEST_FAILED" -> ErrorDominio.SinConexion
+        "ERROR_NETWORK_REQUEST_FAILED",
+        "auth/network-request-failed",
+        -> ErrorDominio.SinConexion
         else -> ErrorDominio.ErrorDesconocido
     }
 
     private fun errorDeInicioSesion(codigo: String?): ErrorDominio = when (codigo) {
-        "ERROR_NETWORK_REQUEST_FAILED" -> ErrorDominio.SinConexion
+        "ERROR_NETWORK_REQUEST_FAILED",
+        "auth/network-request-failed",
+        -> ErrorDominio.SinConexion
         "ERROR_INVALID_LOGIN_CREDENTIALS",
         "ERROR_WRONG_PASSWORD",
         "ERROR_USER_NOT_FOUND",
