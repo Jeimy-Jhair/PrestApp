@@ -6,7 +6,7 @@ PrestApp permite gestionar contactos, crear préstamos entre contactos aceptados
 
 ## Estado
 
-En diseño y documentación. Todavía no existe código de la aplicación en este repositorio.
+En desarrollo. Ya existe el proyecto Android en `app/` con el registro de usuario, el inicio de sesión y la conservación de la sesión.
 
 ## Stack
 
@@ -26,17 +26,27 @@ Para retomar el trabajo:
 2. Revisa `docs/fuentes/` (idea, ERS y casos de uso).
 3. Sigue `docs/reglas/` para ramas, commits e issues.
 
+### Comandos
+
+```bash
+./gradlew assembleDebug testDebugUnitTest lint
+```
+
+En Windows usa `.\gradlew.bat`. Para ejecutar la app, ábrela en Android Studio o usa `installDebug` con un dispositivo o emulador conectado.
+
 ## Estructura
 
 ```text
 .
 ├── .github/                  plantillas de issues y Pull Requests
+├── app/                      código de la aplicación Android
 ├── docs/
-│   ├── contexto/             proyecto, arquitectura y decisiones
+│   ├── contexto/             proyecto, arquitectura y trazabilidad
 │   ├── fuentes/              documentación original del proyecto
 │   ├── android/              documentación del área Android
 │   ├── db/                   modelo Firestore y reglas de seguridad
 │   ├── infra/                Firebase, CI y despliegue
+│   ├── scrum/                transición a Scrum y artefactos de sprint
 │   ├── plantilla/            guías y plantillas de documentos
 │   └── reglas/               flujo de Git, commits, issues y uso de IA
 ├── AGENTS.md                 reglas para asistentes de IA
